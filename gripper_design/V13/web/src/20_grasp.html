@@ -1,0 +1,66 @@
+<section id="s-grasp">
+<h2><span class="no">04</span><span class="zh">三种姿态抓鱼</span><span class="en">Grasping a fish in three poses</span></h2>
+<p class="zh">同一个夹爪抓三种姿态的鱼：头朝上、尾朝上、平躺。下面都是 MuJoCo 物理仿真：FR5 机械臂、V13 夹爪、一条 3.7 kg 的软体鱼。每种姿态放两个动图：左边的镜头跟着夹爪走，能看到桶、鱼和夹爪；右边是固定在夹爪上的特写，只显示夹爪和鱼（画面中间的红点是夹爪的定位参考点）。点动图可以放大。</p>
+<p class="en">One gripper, three poses of the fish: head up, tail up, lying flat. All are MuJoCo physics simulations with the FR5 arm, the V13 gripper and a 3.7 kg soft-bodied fish. Each pose has two animations: on the left a camera that follows the gripper and shows the bucket, the fish and the gripper; on the right a close-up from a camera riding on the gripper that shows only the gripper and the fish (the red dot is the gripper's reference point). Click an animation to enlarge it.</p>
+
+<h3><span class="zh">① 鱼头朝上</span><span class="en">① Head up</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/head_full.webp" alt="Head-up grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。夹爪顺着鱼的轴线下去，套过鱼头，合拢，提起。</span><span class="en">Camera following the gripper. It comes down along the axis of the fish, passes over the head, closes and lifts.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/head_closeA.webp" alt="Head-up grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写。针被鱼头两侧顶回去，托轨合到鱼头后面较细的地方，然后提起。</span><span class="en">Close-up. The sides of the head push the pins back, the rails close on the thinner section behind the head, then the fish is lifted.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/head_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指张开着套过鱼头，托轨已经在鱼头最宽处的下面。</span><span class="en"><b>1 Seated.</b> The open fingers have passed over the head; the rails are below its widest line.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/head_closing_A2.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢中。</b>针先碰到鱼头两侧，一根根被顶回去；托轨向鱼头后面较细的地方靠拢。</span><span class="en"><b>2 Closing.</b> The pins meet the sides of the head first and are pushed back one by one; the rails move in toward the thinner section behind the head.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/head_4a_lift_axis_pinsA.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>3 提起。</b>鱼头两侧搁在托轨上，鱼的重量由托轨承担；针贴着鱼头，不让它晃。</span><span class="en"><b>3 Lifted.</b> The sides of the head rest on the rails, which carry the weight; the pins lie against the head and keep it from swinging.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">200 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">144 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">25 / 34 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">646 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">20 mm</td></tr>
+</table></div>
+
+<h3><span class="zh">② 鱼尾朝上</span><span class="en">② Tail up</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/tail_full.webp" alt="Tail-up grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。夹爪竖直往下，在靠近尾鳍的地方合拢，把鱼提起。</span><span class="en">Camera following the gripper. It comes straight down, closes near the tail fin and lifts the fish.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/tail_closeA.webp" alt="Tail-up grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写。分叉的尾鳍在两排针之间，托轨合到尾鳍根部下面。</span><span class="en">Close-up. The forked tail fin is between the two pin fields and the rails close under the base of the fin.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/tail_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指张开，尾鳍在中间。</span><span class="en"><b>1 Seated.</b> Fingers open, tail fin in the middle.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_closing_A4.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢。</b>手指几乎合到底（开口 163）。托轨夹在尾鳍根部下面；碰到尾鳍的针退回去，没碰到的保持伸出。</span><span class="en"><b>2 Closed.</b> The fingers close almost fully (gap 163). The rails close under the base of the fin; pins that meet the fin retreat, the others stay out.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_3_closed_pinsC.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>从下往上看。</b>尾鳍比两条托轨之间的缝宽，过不去，所以鱼挂在托轨上。</span><span class="en"><b>Seen from below.</b> The fin is wider than the slot between the rails and cannot pass, so the fish hangs on the rails.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">163 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">62 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">21 / 36 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">721 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">29 mm</td></tr>
+</table></div>
+<p class="zh"><b>抓的位置：</b>要抓在靠近尾鳍的地方，托轨才能合到尾鳍根部下面，针才碰得到细的尾部。</p>
+<p class="en"><b>Where to grab:</b> close to the tail fin, so that the rails can close under the base of the fin and the pins can reach the thin tail.</p>
+
+<h3><span class="zh">③ 鱼平躺</span><span class="en">③ Lying flat</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/side_full.webp" alt="Side-lying grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。鱼侧躺着，夹爪从正上方下去，夹住鱼的背和腹，把鱼提起。</span><span class="en">Camera following the gripper. The fish lies on its side; the gripper comes from straight above, closes on back and belly and lifts it.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/side_closeA.webp" alt="Side-lying grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写，镜头顺着鱼身看。托轨从两侧伸到鱼身最宽处的下面，把鱼兜住。</span><span class="en">Close-up, looking along the fish. The rails come in from both sides below the widest line of the body and cradle it.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/side_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指落在鱼的背侧和腹侧。</span><span class="en"><b>1 Seated.</b> The fingers stand on the back side and the belly side of the fish.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_closing_A4.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢。</b>144 根针里 132 根贴上鱼身，托轨伸到鱼身下面。</span><span class="en"><b>2 Closed.</b> 132 of the 144 pins lie against the body and the rails reach under it.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>斜着看。</b>鱼身从托轨敞开的两端穿出去，所以托轨两端不封口。</span><span class="en"><b>Oblique view.</b> The body passes out through the open ends of the rails, which is why the rails are open at both ends.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">214 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">132 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">21 / 31 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">378 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">9 mm</td></tr>
+</table></div>
+<p class="muted zh">每种姿态这里只展示一组仿真。鱼的其他摆放情况是后续工作，不在这一页的范围内。</p>
+<p class="muted en">Each pose is shown with a single simulation run. Other ways the fish may be placed are later work and outside the scope of this page.</p>
+</section>

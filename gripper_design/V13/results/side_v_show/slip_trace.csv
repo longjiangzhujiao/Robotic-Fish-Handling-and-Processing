@@ -1,0 +1,108 @@
+phase,time_s,x_mm,y_mm,z_mm
+3 close,4.901,3.2,-0.3,0.2
+3 close,4.951,3.9,-1.1,3.5
+3 close,5.001,6.0,-1.4,6.2
+3 close,5.051,6.1,-1.4,6.3
+3 close,5.101,6.1,-1.5,6.5
+3 close,5.151,6.1,-1.5,6.6
+3 close,5.201,6.1,-1.5,6.7
+3 close,5.251,6.1,-1.5,6.8
+3 close,5.301,6.2,-1.5,6.9
+3 close,5.351,6.2,-1.5,6.9
+3 close,5.401,6.2,-1.5,7.0
+3 close,5.451,6.2,-1.5,7.1
+3 close,5.501,6.2,-1.5,7.1
+3 close,5.551,6.2,-1.5,7.2
+3 close,5.601,6.2,-1.5,7.2
+3 close,5.651,6.2,-1.5,7.2
+3 close,5.701,6.2,-1.5,7.3
+3 close,5.751,6.2,-1.5,7.3
+3 close,5.801,6.2,-1.5,7.3
+3 close,5.851,6.3,-1.5,7.4
+3 close,5.901,6.3,-1.5,7.4
+3 close,5.951,6.3,-1.5,7.4
+3 close,6.001,6.3,-1.5,7.5
+3 close,6.051,6.3,-1.5,7.5
+3b release,6.101,6.3,-1.5,7.5
+3b release,6.151,6.3,-1.5,7.5
+3b release,6.201,6.3,-1.5,7.6
+3b release,6.251,6.3,-1.5,7.6
+3b release,6.301,6.3,-1.5,7.6
+3b release,6.351,6.3,-1.5,7.6
+3b release,6.401,6.3,-1.5,7.7
+3b release,6.451,6.3,-1.5,7.7
+4a lift 22 cm along the fish axis,6.531,6.1,-1.5,7.7
+4a lift 22 cm along the fish axis,6.581,6.3,-1.2,7.5
+4a lift 22 cm along the fish axis,6.631,6.3,-0.7,7.3
+4a lift 22 cm along the fish axis,6.681,6.2,-0.5,7.4
+4a lift 22 cm along the fish axis,6.731,6.0,-0.3,7.4
+4a lift 22 cm along the fish axis,6.781,6.0,-0.2,7.4
+4a lift 22 cm along the fish axis,6.831,6.0,-0.1,7.5
+4a lift 22 cm along the fish axis,6.881,6.0,0.1,7.4
+4a lift 22 cm along the fish axis,6.931,5.9,0.2,7.4
+4a lift 22 cm along the fish axis,6.981,6.1,0.5,7.7
+4a lift 22 cm along the fish axis,7.031,6.3,0.7,8.1
+4a lift 22 cm along the fish axis,7.081,7.5,0.7,10.2
+4a lift 22 cm along the fish axis,7.131,7.9,0.6,11.1
+4a lift 22 cm along the fish axis,7.181,8.1,0.6,11.4
+4a lift 22 cm along the fish axis,7.231,8.3,0.9,11.9
+4a lift 22 cm along the fish axis,7.281,8.4,1.1,12.1
+4a lift 22 cm along the fish axis,7.331,8.3,1.2,12.2
+4b to x=0.45 z=0.50, fingers vertical (f,7.981,7.9,2.2,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.031,7.9,2.2,15.3
+4b to x=0.45 z=0.50, fingers vertical (f,8.081,8.1,2.3,15.3
+4b to x=0.45 z=0.50, fingers vertical (f,8.131,8.1,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.181,8.0,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.231,8.0,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.281,8.1,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.331,8.1,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.381,8.1,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.431,8.1,2.3,15.4
+4b to x=0.45 z=0.50, fingers vertical (f,8.481,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.531,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.581,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.631,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.681,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.731,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.781,8.1,2.3,15.5
+4b to x=0.45 z=0.50, fingers vertical (f,8.831,8.1,2.3,15.6
+4b to x=0.45 z=0.50, fingers vertical (f,8.881,8.1,2.3,15.6
+4b to x=0.45 z=0.50, fingers vertical (f,8.931,8.1,2.3,15.6
+4b to x=0.45 z=0.50, fingers vertical (f,8.981,8.1,2.3,15.6
+4b to x=0.45 z=0.50, fingers vertical (f,9.031,8.1,2.3,15.6
+4b to x=0.45 z=0.50, fingers vertical (f,9.081,8.3,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.131,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.181,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.231,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.281,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.331,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.381,8.1,2.4,15.7
+4b to x=0.45 z=0.50, fingers vertical (f,9.431,8.1,2.4,15.7
+5 swing in over the rim toward the robot,9.811,7.5,2.4,15.8
+5 swing in over the rim toward the robot,9.861,7.5,2.4,15.8
+5 swing in over the rim toward the robot,9.911,7.9,2.4,15.8
+5 swing in over the rim toward the robot,9.961,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.011,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.061,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.111,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.161,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.211,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.261,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.311,8.0,2.4,15.8
+5 swing in over the rim toward the robot,10.361,8.0,2.3,15.8
+6 hold,10.981,8.0,2.4,16.0
+6 hold,11.031,8.0,2.4,16.0
+6 hold,11.081,8.0,2.4,16.0
+6 hold,11.131,8.0,2.4,16.0
+6 hold,11.181,8.0,2.4,16.0
+6 hold,11.231,8.0,2.4,16.0
+6 hold,11.281,8.0,2.4,16.0
+6 hold,11.331,8.0,2.4,16.0
+6 hold,11.381,8.0,2.4,16.0
+6 hold,11.431,8.0,2.4,16.1
+6 hold,11.481,8.0,2.4,16.1
+6 hold,11.531,8.0,2.4,16.1
+6 hold,11.581,8.0,2.4,16.1
+6 hold,11.631,8.0,2.4,16.1
+6 hold,11.681,8.0,2.4,16.1
+6 hold,11.731,8.0,2.4,16.1

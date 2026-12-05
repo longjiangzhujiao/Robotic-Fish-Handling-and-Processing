@@ -1,0 +1,16 @@
+<h1><span class="zh">抓鱼夹爪 V13：设计、工程图、零件和抓取仿真</span><span class="en">Fish Gripper V13: design, drawings, parts and grasp simulation</span></h1>
+<p class="lede zh">这个夹爪装在 FAIRINO FR5 机械臂上，用来把整条鲶鱼从装满碎冰的桶里夹出来。鱼可能头朝上、尾朝上，也可能平躺。这一页先放工程图和大致的花费，然后讲设计思路，放抓鱼头、鱼尾、平躺鱼的仿真动图，最后逐张讲工程图、手指里的每一个零件和详细的价格清单。</p>
+<p class="lede en">This gripper mounts on a FAIRINO FR5 arm and lifts whole catfish out of a bucket of crushed ice. A fish may stand head-up, tail-up, or lie flat. This page starts with the drawing and the rough cost, then explains the idea, shows simulated grasps of a head, a tail and a fish lying flat, and ends with every drawing view, every part inside the fingers and the detailed price list.</p>
+<div class="note">
+  <p class="zh"><b>现在的状态：</b>只有设计和仿真。这一页上所有抓鱼的动图和数字，都是在 <b>MuJoCo 物理仿真</b>里跑出来的：机械臂、夹爪、每一根弹簧针、一条 3.7 kg 的软体鱼都建了模型。还没有做出实物，也没有在真鱼上试过；仿真里鱼的摩擦和软硬是假设值，结论只能看趋势。</p>
+  <p class="en"><b>Status:</b> design and simulation only. Every grasp animation and number on this page comes from a <b>MuJoCo physics simulation</b> that models the arm, the gripper, every sprung pin and a 3.7 kg soft-bodied fish. Nothing has been built or tried on a real fish; fish friction and stiffness in the simulation are assumed values, so the results show trends, not guarantees.</p>
+</div>
+<div class="facts">
+  <div><b>162–262 mm</b><span class="zh">手指开口（行程 100）</span><span class="en">finger gap (100 stroke)</span></div>
+  <div><b>72 × 2</b><span class="zh">弹簧针，每根手指 72 根</span><span class="en">sprung pins, 72 per finger</span></div>
+  <div><b>0.015 N/mm</b><span class="zh">每根针的弹簧刚度</span><span class="en">spring rate of each pin</span></div>
+  <div><b>≈ 89 N</b><span class="zh">每指夹紧力（0.6 MPa，按样本推算）</span><span class="en">grip per finger (0.6 MPa, from the catalogue)</span></div>
+  <div><b>2.87 kg</b><span class="zh">夹爪总重（主配置）</span><span class="en">tool mass (main configuration)</span></div>
+  <div><b>3.7 kg</b><span class="zh">仿真用的鱼（75% 鲶鱼，长 592 mm）</span><span class="en">fish in the simulation (75 % catfish, 592 mm long)</span></div>
+</div>
+

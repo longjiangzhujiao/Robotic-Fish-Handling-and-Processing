@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish Gripper V13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: an engineering dossier. One reading column, drawings on white "paper" plates, dimensions set in mono, drafting blue as the only accent. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#17212c; --muted:#586676; --line:#d4dae1;
+  --accent:#1257a8; --accent-soft:#e4edf8; --warn:#8a5200; --warn-bg:#fff3d9; --ok:#1c6a45; --bad:#a5332c;
+  --paper:#ffffff; --paper-line:#c9d0d8;
+  --display:"IBM Plex Sans Condensed","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --body:"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --surface:#171f29; --ink:#e5eaf0; --muted:#98a5b3; --line:#2a3542;
+    --accent:#72aaec; --accent-soft:#1a2b40; --warn:#e3b45e; --warn-bg:#2d2512; --ok:#63c596; --bad:#ef8b81;
+    --paper:#ffffff; --paper-line:#3a4756; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#171f29; --ink:#e5eaf0; --muted:#98a5b3; --line:#2a3542;
+  --accent:#72aaec; --accent-soft:#1a2b40; --warn:#e3b45e; --warn-bg:#2d2512; --ok:#63c596; --bad:#ef8b81;
+  --paper:#ffffff; --paper-line:#3a4756; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none !important}
+a{color:var(--accent)}
+img{max-width:100%;height:auto;display:block}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.brand small{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.nav{display:flex;gap:2px;flex-wrap:wrap;flex:1;min-width:0}
+.nav button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:5px 9px;border-radius:5px;cursor:pointer}
+.nav button:hover{color:var(--ink);background:var(--accent-soft)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;font-weight:500;background:none;border:0;color:var(--muted);padding:5px 11px;cursor:pointer}
+[data-lang="zh"] .lang .bzh,[data-lang="en"] .lang .ben{background:var(--accent);color:#fff}
+button:focus-visible,a:focus-visible,.zoom:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:56px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.12;margin:44px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2 .no{font-family:var(--mono);font-weight:400;font-size:14px;color:var(--accent);display:block;margin-bottom:4px;letter-spacing:.04em}
+h3{font-family:var(--display);font-weight:600;font-size:20px;margin:36px 0 8px;text-wrap:balance}
+h4{font-size:16px;font-weight:600;margin:20px 0 4px}
+p,li{max-width:74ch}
+p{margin:10px 0}
+.lede{font-size:18px;color:var(--ink);max-width:70ch}
+.muted{color:var(--muted)}
+.mono,.dim{font-family:var(--mono);font-size:.92em}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 14px;margin:16px 0;border-radius:0 6px 6px 0;max-width:78ch}
+.note p{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--surface);padding:12px 14px}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+figure{margin:18px 0}
+.plate{background:var(--paper);border:1px solid var(--paper-line);border-radius:6px;overflow:hidden}
+.plate img{width:100%}
+.plate.pad img{padding:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:7px;max-width:80ch}
+figcaption b{color:var(--ink);font-weight:600}
+.zoom{cursor:zoom-in}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.grid2>*,.grid3>*{min-width:0}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.view h3{margin-top:0}
+@media (max-width:820px){.view{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap;background:var(--bg)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.wait{color:var(--warn)} .pill.buy{color:var(--accent)} .pill.print{color:var(--muted)}
+.part{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.part h3{margin:0 0 4px}
+.part .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:8px}
+@media (max-width:760px){.part{grid-template-columns:1fr}}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0;font-size:15px}
+dl.kv dt{color:var(--muted)} dl.kv dd{margin:0}
+ol.steps{padding-left:22px} ol.steps li{margin:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.gh{font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+button.jump{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+footer{max-width:1180px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,16,.92);display:none;overflow:auto;cursor:zoom-out;padding:16px}
+#lb.on{display:block}
+#lb img{margin:0 auto;background:#fff;max-width:none}
+#lb.fit img{max-width:100%}
+#lb .x{position:fixed;top:10px;right:14px;font:500 14px var(--body);color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="brand"><span class="zh">抓鱼夹爪</span><span class="en">Fish Gripper</span> V13<small>2026-12-05</small></div>
+  <div class="nav" role="navigation">
+    <button data-go="s-sheet"><span class="zh">工程图总览</span><span class="en">Drawing</span></button>
+    <button data-go="s-bom"><span class="zh">大概花费</span><span class="en">Cost</span></button>
+    <button data-go="s-idea"><span class="zh">设计思路</span><span class="en">Idea</span></button>
+    <button data-go="s-grasp"><span class="zh">三种姿态抓鱼</span><span class="en">Grasps</span></button>
+    <button data-go="s-pins"><span class="zh">针怎么动</span><span class="en">Pins</span></button>
+    <button data-go="s-locks"><span class="zh">锁针方式</span><span class="en">Locking</span></button>
+    <button data-go="s-draw"><span class="zh">逐张工程图</span><span class="en">Views</span></button>
+    <button data-go="s-parts"><span class="zh">每个零件</span><span class="en">Parts</span></button>
+    <button data-go="s-bomfull"><span class="zh">价格明细</span><span class="en">Price list</span></button>
+    <button data-go="s-open"><span class="zh">未验证</span><span class="en">Open points</span></button>
+  </div>
+  <a class="gh" href="https://github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing"><span class="zh">GitHub 仓库</span><span class="en">GitHub repo</span> ↗</a>
+  <div class="lang" role="group" aria-label="Language"><button class="bzh" data-setlang="zh">中文</button><button class="ben" data-setlang="en">English</button></div>
+</div></div>
+<main>
+<h1><span class="zh">抓鱼夹爪 V13：设计、工程图、零件和抓取仿真</span><span class="en">Fish Gripper V13: design, drawings, parts and grasp simulation</span></h1>
+<p class="lede zh">这个夹爪装在 FAIRINO FR5 机械臂上，用来把整条鲶鱼从装满碎冰的桶里夹出来。鱼可能头朝上、尾朝上，也可能平躺。这一页先放工程图和大致的花费，然后讲设计思路，放抓鱼头、鱼尾、平躺鱼的仿真动图，最后逐张讲工程图、手指里的每一个零件和详细的价格清单。</p>
+<p class="lede en">This gripper mounts on a FAIRINO FR5 arm and lifts whole catfish out of a bucket of crushed ice. A fish may stand head-up, tail-up, or lie flat. This page starts with the drawing and the rough cost, then explains the idea, shows simulated grasps of a head, a tail and a fish lying flat, and ends with every drawing view, every part inside the fingers and the detailed price list.</p>
+<div class="note">
+  <p class="zh"><b>现在的状态：</b>只有设计和仿真。这一页上所有抓鱼的动图和数字，都是在 <b>MuJoCo 物理仿真</b>里跑出来的：机械臂、夹爪、每一根弹簧针、一条 3.7 kg 的软体鱼都建了模型。还没有做出实物，也没有在真鱼上试过；仿真里鱼的摩擦和软硬是假设值，结论只能看趋势。</p>
+  <p class="en"><b>Status:</b> design and simulation only. Every grasp animation and number on this page comes from a <b>MuJoCo physics simulation</b> that models the arm, the gripper, every sprung pin and a 3.7 kg soft-bodied fish. Nothing has been built or tried on a real fish; fish friction and stiffness in the simulation are assumed values, so the results show trends, not guarantees.</p>
+</div>
+<div class="facts">
+  <div><b>162–262 mm</b><span class="zh">手指开口（行程 100）</span><span class="en">finger gap (100 stroke)</span></div>
+  <div><b>72 × 2</b><span class="zh">弹簧针，每根手指 72 根</span><span class="en">sprung pins, 72 per finger</span></div>
+  <div><b>0.015 N/mm</b><span class="zh">每根针的弹簧刚度</span><span class="en">spring rate of each pin</span></div>
+  <div><b>≈ 89 N</b><span class="zh">每指夹紧力（0.6 MPa，按样本推算）</span><span class="en">grip per finger (0.6 MPa, from the catalogue)</span></div>
+  <div><b>2.87 kg</b><span class="zh">夹爪总重（主配置）</span><span class="en">tool mass (main configuration)</span></div>
+  <div><b>3.7 kg</b><span class="zh">仿真用的鱼（75% 鲶鱼，长 592 mm）</span><span class="en">fish in the simulation (75 % catfish, 592 mm long)</span></div>
+</div>
+
+<section id="s-sheet">
+<h2><span class="no">01</span><span class="zh">工程图总览</span><span class="en">The drawing at a glance</span></h2>
+<p class="zh">这是主配置（弹簧针）的 A1 总图。所有视图都是从 CAD 实体直接投影出来的（第三角投影，只画可见边，六视图比例 1:2），所以图和模型不会对不上。点图可以放大。</p>
+<p class="en">This is the A1 sheet of the main configuration (spring pins). Every view is projected from the CAD solid (third angle, visible edges only, the six views at 1:2), so drawing and model cannot disagree. Click the image to enlarge it.</p>
+<figure><div class="plate"><img class="zoom" src="img/d1_sheet.png" alt="Sheet 1, spring-pin module"></div></figure>
+<div class="grid2">
+<div>
+<h4><span class="zh">图上有什么</span><span class="en">What is on the sheet</span></h4>
+<ul class="zh">
+<li><b>中间一排</b>：左视图、主视图、右视图、后视图；主视图上方是俯视图，下方是仰视图。看夹爪的外形和开口尺寸。</li>
+<li><b>右上角，详图 A</b>：沿一排针剖开，看一根针、弹簧、导向板、弹簧座怎么装在一起。</li>
+<li><b>右侧中间，详图 B</b>：从鱼那一侧看，72 根针怎么排。</li>
+<li><b>左下角</b>：气路图。<b>右下</b>：零件清单和关键位置表。</li>
+</ul>
+<ul class="en">
+<li><b>Middle row:</b> left, front, right and back views, with the top view above the front view and the bottom view below it. They give the outline and the opening dimensions.</li>
+<li><b>Top right, detail A:</b> a section along one pin row showing how a pin, its spring, the guide plate and the spring body fit together.</li>
+<li><b>Right, detail B:</b> the layout of the 72 pins seen from the fish.</li>
+<li><b>Bottom left:</b> the pneumatic circuit. <b>Bottom right:</b> the parts list and the key positions.</li>
+</ul>
+<p class="zh"><button class="jump" data-go="s-draw">每个视图的详细讲解 ↓</button> · <button class="jump" data-go="other-sheets">另外三种配置的图 ↓</button></p>
+<p class="en"><button class="jump" data-go="s-draw">Every view explained ↓</button> · <button class="jump" data-go="other-sheets">Sheets of the other three configurations ↓</button></p>
+</div>
+<div>
+<h4><span class="zh">最主要的尺寸</span><span class="en">The main dimensions</span></h4>
+<div class="tbl"><table>
+<tr><td><span class="zh">手指开口（合拢 – 张开）</span><span class="en">Finger gap (closed – open)</span></td><td class="n">162 – 262</td></tr>
+<tr><td><span class="zh">两条托轨之间（合拢 – 张开）</span><span class="en">Between the rails (closed – open)</span></td><td class="n">70 – 170</td></tr>
+<tr><td><span class="zh">两侧针尖之间（合拢 – 张开）</span><span class="en">Between the pin tips (closed – open)</span></td><td class="n">42 – 142</td></tr>
+<tr><td><span class="zh">张开时总宽</span><span class="en">Overall width when open</span></td><td class="n">348</td></tr>
+<tr><td><span class="zh">总高（托轨底到转接板顶）</span><span class="en">Overall height (rail bottom to adapter top)</span></td><td class="n">293</td></tr>
+<tr><td><span class="zh">托轨长度</span><span class="en">Rail length</span></td><td class="n">120</td></tr>
+<tr><td><span class="zh">每根手指的针数</span><span class="en">Pins per finger</span></td><td class="n">72</td></tr>
+<tr><td><span class="zh">针伸出 / 可退回</span><span class="en">Pin proud / travel</span></td><td class="n">40 / 38</td></tr>
+</table></div>
+<p class="muted zh">单位 mm。</p><p class="muted en">In mm.</p>
+</div>
+</div>
+</section>
+<section id="s-bom">
+<h2><span class="no">02</span><span class="zh">大概要花多少钱</span><span class="en">Roughly what it costs</span></h2>
+<p class="zh">做一套主配置的夹爪，材料和零件大约 <b>1000 美元</b>（不含机械臂、弹簧、运费和税）。夹爪本体是买的，手指和模块是自己用 PETG 打印的，其余是螺丝和气路零件。</p>
+<p class="en">One main-configuration tool costs about <b>US$1,000</b> in parts and material (without the robot, the springs, shipping and tax). The gripper body is bought, the fingers and modules are printed in PETG, and the rest is screws and pneumatic parts.</p>
+<div class="tbl"><table>
+<tr><th><span class="zh">类别</span><span class="en">Group</span></th><th><span class="zh">包括什么</span><span class="en">What it covers</span></th><th class="n"><span class="zh">大约</span><span class="en">About</span></th></tr>
+<tr><td><span class="zh">夹爪本体（外购）</span><span class="en">Gripper body (bought)</span></td><td>SMC MHL2-20D2Z</td><td class="n">$519</td></tr>
+<tr><td><span class="zh">打印材料</span><span class="en">Print material</span></td><td><span class="zh">PETG 线材 2 卷：两根手指、转接板、两个弹簧针模块的壳体、两块盖板，共约 1.13 kg</span><span class="en">Two spools of PETG: two fingers, the adapter, the housings of two spring-pin modules and two covers, about 1.13 kg in all</span></td><td class="n">$42</td></tr>
+<tr><td><span class="zh">针的零件</span><span class="en">Pin hardware</span></td><td><span class="zh">144 颗 M3 × 50 螺丝和 144 个胶帽；144 根弹簧还没有合适的现货，未计入</span><span class="en">144 M3 × 50 screws and 144 tip caps; the 144 springs have no suitable stock part yet and are not included</span></td><td class="n">$83</td></tr>
+<tr><td><span class="zh">螺丝和螺母</span><span class="en">Fasteners</span></td><td><span class="zh">M6 螺丝、M3 螺丝、热熔螺母</span><span class="en">M6 screws, M3 screws, heat-set inserts</span></td><td class="n">$13</td></tr>
+<tr><td><span class="zh">气路</span><span class="en">Pneumatics</span></td><td><span class="zh">电磁阀、过滤减压阀、接头、气管、小空压机</span><span class="en">Solenoid valve, filter-regulator, fittings, tube, a small compressor</span></td><td class="n">$340</td></tr>
+<tr><td><b><span class="zh">合计</span><span class="en">Total</span></b></td><td></td><td class="n"><b>≈ $1,000</b></td></tr>
+</table></div>
+<p class="zh">价格是 2026-12-05 在各家网店看到的标价。<button class="jump" data-go="s-bomfull">每一样零件的型号、购买链接和单价 ↓</button></p>
+<p class="en">Prices are list prices seen in online shops on 2026-12-05. <button class="jump" data-go="s-bomfull">Part numbers, links and unit prices for every item ↓</button></p>
+</section>
+<section id="s-idea">
+<h2><span class="no">03</span><span class="zh">设计思路</span><span class="en">The idea</span></h2>
+<div class="grid2">
+<div>
+  <p class="zh">鱼又湿又滑，靠摩擦夹不住。所以这个夹爪的思路是<b>让鱼挂在一个台阶上</b>，而不是把它捏住：</p>
+  <ol class="steps zh">
+    <li><b>买现成的宽开口气动夹爪</b>（SMC MHL2-20D2Z）。它只有开、合两个位置，行程 100 mm，本体 1.52 kg。</li>
+    <li><b>两根打印的 J 形手指</b>。每根手指底部有一条 120 mm 长的托轨和一道向内张开的导向壁。鱼头朝上时，托轨伸到鱼头后面较细的地方，鱼头两侧的"肩膀"就搁在托轨上。鱼尾朝上时，两条托轨之间只留 70 mm，尾柄能过，118 mm 高的尾鳍过不去。</li>
+    <li><b>每根手指上 72 根弹簧针</b>。每根针后面有一根很软的弹簧，碰到鱼就各自退回去，合起来把鱼包住，鱼被提起后不会晃、不会从侧面滑出去。松开后针自己弹回原位，不需要气、不需要电。针目前不锁；别的夹爪怎么锁针、以后可以试哪几类，<button class="jump" data-go="s-locks">见第 6 节 ↓</button></li>
+    <li><b>手指上有两个一样的窗口</b>（52 × 74 mm），用 4 颗 M3 螺丝换模块。主配置是下窗装弹簧针、上窗装盖板；另外还画了吸盘模块和针加吸盘的合并模块。</li>
+  </ol>
+  <p class="en">A fish is wet and slippery, so friction alone does not hold it. The idea is to <b>let the fish hang on a ledge</b> instead of squeezing it:</p>
+  <ol class="steps en">
+    <li><b>A bought wide-opening air gripper</b> (SMC MHL2-20D2Z). It has two positions, open and closed, 100 mm of stroke, and weighs 1.52 kg.</li>
+    <li><b>Two printed J-shaped fingers.</b> Each ends in a 120 mm rail with a flared guide wall. With the head up, the rails reach the thinner section behind the head and the "shoulders" of the head rest on them. With the tail up, the rails close to 70 mm: the tail stem passes, the 118 mm tail fin does not.</li>
+    <li><b>72 sprung pins on each finger.</b> Each pin sits on a very soft spring and retreats on its own when it meets the fish. Together they wrap the fish so it cannot swing or slide out sideways. They spring back when released; they need no air and no power. The pins are not locked; how other grippers lock theirs, and which options could be tried later, is in <button class="jump" data-go="s-locks">section 6 ↓</button></li>
+    <li><b>Two identical bays in each finger</b> (52 × 74 mm), swapped with four M3 screws. The main configuration has spring pins in the lower bay and a cover in the upper bay. A suction module and a combined pin-and-suction module are also drawn.</li>
+  </ol>
+</div>
+<figure><div class="plate"><img class="zoom" src="img/r_springpins_iso.jpg" alt="V13 gripper, spring-pin configuration"></div>
+<figcaption><span class="zh"><b>主配置。</b>灰色的是买来的夹爪本体，黑色的是打印的手指，手指内侧伸出来的是弹簧针，外侧的方块是弹簧座。</span><span class="en"><b>Main configuration.</b> Grey: the bought gripper body. Black: the printed fingers. The pins stick out on the inside; the block on the outside holds their springs.</span></figcaption></figure>
+</div>
+<figure><div class="plate"><img class="zoom" src="img/r_four_configs.jpg" alt="Four configurations"></div>
+<figcaption><span class="zh"><b>四种配置。</b>1 弹簧针（主配置，唯一仿真过的）；2 吸盘；3 只有盖板；4 针和吸盘合并。手指和夹爪本体完全相同，只换窗口里的模块。</span><span class="en"><b>Four configurations.</b> 1 spring pins (main, the only one simulated); 2 suction cups; 3 covers only; 4 pins and cups combined. Fingers and gripper body are identical; only the bay modules change.</span></figcaption></figure>
+<figure style="max-width:820px"><div class="plate"><img class="zoom" src="img/tool_exploded.jpg" alt="Exploded view of the whole tool"></div>
+<figcaption><span class="zh"><b>整机爆炸图。</b>从上到下：机械臂法兰、转接板、夹爪本体（两侧是它自带的手指安装板）、两根手指，以及每根手指上的弹簧针模块和盖板。</span><span class="en"><b>Whole tool, exploded.</b> Top to bottom: robot flange, adapter plate, gripper body with its own finger plates, the two fingers, and on each finger the spring-pin module and the cover.</span></figcaption></figure>
+</section>
+<section id="s-grasp">
+<h2><span class="no">04</span><span class="zh">三种姿态抓鱼</span><span class="en">Grasping a fish in three poses</span></h2>
+<p class="zh">同一个夹爪抓三种姿态的鱼：头朝上、尾朝上、平躺。下面都是 MuJoCo 物理仿真：FR5 机械臂、V13 夹爪、一条 3.7 kg 的软体鱼。每种姿态放两个动图：左边的镜头跟着夹爪走，能看到桶、鱼和夹爪；右边是固定在夹爪上的特写，只显示夹爪和鱼（画面中间的红点是夹爪的定位参考点）。点动图可以放大。</p>
+<p class="en">One gripper, three poses of the fish: head up, tail up, lying flat. All are MuJoCo physics simulations with the FR5 arm, the V13 gripper and a 3.7 kg soft-bodied fish. Each pose has two animations: on the left a camera that follows the gripper and shows the bucket, the fish and the gripper; on the right a close-up from a camera riding on the gripper that shows only the gripper and the fish (the red dot is the gripper's reference point). Click an animation to enlarge it.</p>
+
+<h3><span class="zh">① 鱼头朝上</span><span class="en">① Head up</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/head_full.webp" alt="Head-up grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。夹爪顺着鱼的轴线下去，套过鱼头，合拢，提起。</span><span class="en">Camera following the gripper. It comes down along the axis of the fish, passes over the head, closes and lifts.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/head_closeA.webp" alt="Head-up grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写。针被鱼头两侧顶回去，托轨合到鱼头后面较细的地方，然后提起。</span><span class="en">Close-up. The sides of the head push the pins back, the rails close on the thinner section behind the head, then the fish is lifted.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/head_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指张开着套过鱼头，托轨已经在鱼头最宽处的下面。</span><span class="en"><b>1 Seated.</b> The open fingers have passed over the head; the rails are below its widest line.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/head_closing_A2.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢中。</b>针先碰到鱼头两侧，一根根被顶回去；托轨向鱼头后面较细的地方靠拢。</span><span class="en"><b>2 Closing.</b> The pins meet the sides of the head first and are pushed back one by one; the rails move in toward the thinner section behind the head.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/head_4a_lift_axis_pinsA.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>3 提起。</b>鱼头两侧搁在托轨上，鱼的重量由托轨承担；针贴着鱼头，不让它晃。</span><span class="en"><b>3 Lifted.</b> The sides of the head rest on the rails, which carry the weight; the pins lie against the head and keep it from swinging.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">200 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">144 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">25 / 34 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">646 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">20 mm</td></tr>
+</table></div>
+
+<h3><span class="zh">② 鱼尾朝上</span><span class="en">② Tail up</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/tail_full.webp" alt="Tail-up grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。夹爪竖直往下，在靠近尾鳍的地方合拢，把鱼提起。</span><span class="en">Camera following the gripper. It comes straight down, closes near the tail fin and lifts the fish.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/tail_closeA.webp" alt="Tail-up grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写。分叉的尾鳍在两排针之间，托轨合到尾鳍根部下面。</span><span class="en">Close-up. The forked tail fin is between the two pin fields and the rails close under the base of the fin.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/tail_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指张开，尾鳍在中间。</span><span class="en"><b>1 Seated.</b> Fingers open, tail fin in the middle.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_closing_A4.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢。</b>手指几乎合到底（开口 163）。托轨夹在尾鳍根部下面；碰到尾鳍的针退回去，没碰到的保持伸出。</span><span class="en"><b>2 Closed.</b> The fingers close almost fully (gap 163). The rails close under the base of the fin; pins that meet the fin retreat, the others stay out.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_3_closed_pinsC.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>从下往上看。</b>尾鳍比两条托轨之间的缝宽，过不去，所以鱼挂在托轨上。</span><span class="en"><b>Seen from below.</b> The fin is wider than the slot between the rails and cannot pass, so the fish hangs on the rails.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">163 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">62 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">21 / 36 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">721 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">29 mm</td></tr>
+</table></div>
+<p class="zh"><b>抓的位置：</b>要抓在靠近尾鳍的地方，托轨才能合到尾鳍根部下面，针才碰得到细的尾部。</p>
+<p class="en"><b>Where to grab:</b> close to the tail fin, so that the rails can close under the base of the fin and the pins can reach the thin tail.</p>
+
+<h3><span class="zh">③ 鱼平躺</span><span class="en">③ Lying flat</span> <span class="pill ok"><span class="zh">夹起</span><span class="en">lifted</span></span></h3>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/side_full.webp" alt="Side-lying grasp, whole scene" loading="lazy"></div><figcaption><span class="zh">镜头跟着夹爪。鱼侧躺着，夹爪从正上方下去，夹住鱼的背和腹，把鱼提起。</span><span class="en">Camera following the gripper. The fish lies on its side; the gripper comes from straight above, closes on back and belly and lifts it.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/side_closeA.webp" alt="Side-lying grasp, close-up" loading="lazy"></div><figcaption><span class="zh">特写，镜头顺着鱼身看。托轨从两侧伸到鱼身最宽处的下面，把鱼兜住。</span><span class="en">Close-up, looking along the fish. The rails come in from both sides below the widest line of the body and cradle it.</span></figcaption></figure>
+</div>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/side_closing_A0.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>1 到位。</b>手指落在鱼的背侧和腹侧。</span><span class="en"><b>1 Seated.</b> The fingers stand on the back side and the belly side of the fish.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_closing_A4.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>2 合拢。</b>144 根针里 132 根贴上鱼身，托轨伸到鱼身下面。</span><span class="en"><b>2 Closed.</b> 132 of the 144 pins lie against the body and the rails reach under it.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>斜着看。</b>鱼身从托轨敞开的两端穿出去，所以托轨两端不封口。</span><span class="en"><b>Oblique view.</b> The body passes out through the open ends of the rails, which is why the rails are open at both ends.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">这一组测到的</span><span class="en">Measured in this run</span></th><th class="n"><span class="zh">数值</span><span class="en">Value</span></th></tr>
+<tr><td><span class="zh">合拢后的手指开口</span><span class="en">Finger gap after closing</span></td><td class="n">214 mm</td></tr>
+<tr><td><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></td><td class="n">132 / 144</td></tr>
+<tr><td><span class="zh">针退回的距离，平均 / 最大</span><span class="en">Pin retreat, mean / max</span></td><td class="n">21 / 31 mm</td></tr>
+<tr><td><span class="zh">鱼被提起的高度</span><span class="en">Height the fish was lifted</span></td><td class="n">378 mm</td></tr>
+<tr><td><span class="zh">提起过程中鱼在夹爪里滑动</span><span class="en">Slip of the fish in the gripper during the lift</span></td><td class="n">9 mm</td></tr>
+</table></div>
+<p class="muted zh">每种姿态这里只展示一组仿真。鱼的其他摆放情况是后续工作，不在这一页的范围内。</p>
+<p class="muted en">Each pose is shown with a single simulation run. Other ways the fish may be placed are later work and outside the scope of this page.</p>
+</section>
+<section id="s-pins">
+<h2><span class="no">05</span><span class="zh">针是怎么动的</span><span class="en">How the pins move</span></h2>
+<p class="zh">每根针独立：碰到鱼的地方退回去，没碰到的地方保持伸出。72 根针合起来就贴成了鱼的形状。下面两张是把模块沿中间剖开的示意图（不是仿真结果），左边是没碰到鱼时，右边是被一个圆鼓鼓的鱼身顶进去之后。橙色的是弹簧。</p>
+<p class="en">Every pin is independent: it retreats where it meets the fish and stays out where it does not. Together the 72 pins take the shape of the fish. The two images show the module cut open on its centre plane (an illustration, not a simulation result): at rest on the left, and pressed in by a rounded fish body on the right. The springs are orange.</p>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="img/module_section_rest.jpg" alt="Module section, pins at rest" loading="lazy"></div><figcaption><span class="zh"><b>静止。</b>螺丝头被导向板挡住，针尖伸出 40 mm，弹簧只有约 0.15 N 的预压力。</span><span class="en"><b>At rest.</b> The screw heads sit against the guide plate, the tips stand 40 mm proud, and each spring carries only its preload of about 0.15 N.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/module_section_pushed.jpg" alt="Module section, pins pushed" loading="lazy"></div><figcaption><span class="zh"><b>被鱼顶进去。</b>中间的针退得多，两边的退得少，针尖连成鱼的轮廓。螺丝头在孔里向后滑，把弹簧压短，最多退 38 mm，这时每根约 0.7 N。</span><span class="en"><b>Pressed in by the fish.</b> The middle pins retreat more than the outer ones and the tips trace the outline of the fish. The screw heads slide back in their pockets and shorten the springs, by at most 38 mm, where each pushes with about 0.7 N.</span></figcaption></figure>
+</div>
+<h3><span class="zh">仿真里实际看到的</span><span class="en">What the simulation actually shows</span></h3>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/head_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>鱼头。</b>鱼头又宽又鼓，两侧 144 根针全部被顶回去，平均 25 mm。</span><span class="en"><b>Head.</b> The head is wide and bulging: all 144 pins are pushed back, 25 mm on average.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>鱼尾。</b>尾鳍又薄又分叉，只有碰到鳍的 62 根针退回去，其余的从鳍的两边伸过去，把尾鳍围在中间。</span><span class="en"><b>Tail.</b> The fin is thin and forked: only the 62 pins that meet it retreat; the rest reach past it on both sides and fence it in.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_3_closed_pinsC.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>平躺的鱼身（从下往上看）。</b>132 根针贴在鱼的背和腹上，平均退回 21 mm。</span><span class="en"><b>Body lying flat (seen from below).</b> 132 pins lie against back and belly, retreating 21 mm on average.</span></figcaption></figure>
+</div>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/head_closeB.webp" alt="Head grasp, oblique close-up" loading="lazy"></div><figcaption><span class="zh">鱼头，斜侧面的近距离动图。</span><span class="en">Head, oblique close-up.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/tail_closeB.webp" alt="Tail grasp, oblique close-up" loading="lazy"></div><figcaption><span class="zh">鱼尾，斜侧面的近距离动图。</span><span class="en">Tail, oblique close-up.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">姿态</span><span class="en">Pose</span></th><th class="n"><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></th><th class="n"><span class="zh">平均退回</span><span class="en">Mean retreat</span></th><th class="n"><span class="zh">最大退回</span><span class="en">Max retreat</span></th><th class="n"><span class="zh">合拢后开口</span><span class="en">Gap after closing</span></th></tr>
+<tr><td><span class="zh">鱼头朝上</span><span class="en">Head up</span></td><td class="n">144 / 144</td><td class="n">25 mm</td><td class="n">34 mm</td><td class="n">200 mm</td></tr>
+<tr><td><span class="zh">鱼尾朝上</span><span class="en">Tail up</span></td><td class="n">62 / 144</td><td class="n">21 mm</td><td class="n">36 mm</td><td class="n">163 mm</td></tr>
+<tr><td><span class="zh">平躺</span><span class="en">Lying flat</span></td><td class="n">132 / 144</td><td class="n">21 mm</td><td class="n">31 mm</td><td class="n">214 mm</td></tr>
+</table></div>
+<p class="zh"><b>为什么弹簧一定要软：</b>针顶着鱼的力是从夹爪的夹紧力里分走的。按 0.015 N/mm 算，夹鱼头时每根针约 0.5 N，一根手指上 72 根合计约 38 N，不到夹爪每指 89 N 的一半，手指还能继续合拢，直到托轨靠上鱼头后面较细的地方。上一版的弹簧是 0.04 N/mm，72 根合起来就接近 89 N，手指合不拢。</p>
+<p class="en"><b>Why the springs must be soft:</b> the force with which the pins press on the fish is taken out of the gripper's closing force. At 0.015 N/mm each pin pushes with about 0.5 N on a head, about 38 N for the 72 pins of one finger. That is less than half of the 89 N per finger, so the fingers keep closing until the rails reach the thinner section behind the head. The previous version used 0.04 N/mm; the 72 pins then added up to nearly 89 N and the fingers could not close.</p>
+</section>
+<section id="s-locks">
+<h2><span class="no">06</span><span class="zh">针要不要锁：现在的做法和还可以探索的方向</span><span class="en">Locking the pins: what V13 does now and what could be explored</span></h2>
+<p class="zh"><b>V13 现在不锁针。</b>每根针后面只有一根软弹簧，碰到鱼就退，离开就弹回。鱼的重量由托轨承担，针是横着受力的，所以不锁也能把鱼围住。在仿真里试过"夹住以后把针锁死"，三种姿态的结果几乎没有变化；把针整个拿掉，鱼尾就夹不住了。所以目前的结论是：针要有，但不用锁。</p>
+<p class="en"><b>V13 does not lock its pins.</b> Each pin only sits on a soft spring: it retreats on the fish and springs back when released. The rails carry the weight and the pins are loaded sideways, so they fence the fish in without a lock. In simulation, locking the pins after closing changed almost nothing in the three poses, while removing the pins made the tail-up grasp fail. So for now: the pins are needed, a lock is not.</p>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_spring_zh.png" alt="V13 现在的做法：只有弹簧" loading="lazy"><img class="zoom en" src="img/lock_spring_en.png" alt="V13 today: springs only" loading="lazy"></div>
+<figcaption><span class="zh"><b>现在的做法：只有弹簧，不锁。</b>沿一排针剖开，左边是手指，右边棕色的线是鱼。</span><span class="en"><b>Today: springs only, no lock.</b> Section along one row of pins; the finger is on the left, the brown line on the right is the fish.</span></figcaption></figure>
+<p class="zh">别的针阵列夹爪大多会把针锁住，或者再加一步贴合。下面四类做法以后可以继续探索，比如夹爪要横过来放鱼、或者要搬得更快的时候。<b>四张都是概念图</b>：画在 V13 的弹簧针模块上示意，没有按尺寸设计，也没有仿真，和前面的吸盘模块一样只是方案。</p>
+<p class="en">Most other pin-array grippers do lock their pins or add a second conforming step. The four families below could be explored later, for instance when the gripper has to turn sideways to put the fish down, or when it has to move faster. <b>All four are concept sketches</b> drawn on the V13 spring-pin module: not dimensioned and not simulated, proposals only, like the suction module above.</p>
+
+<h3><span class="zh">方向一：充气抱紧（气动刹车）</span><span class="en">Option 1: pneumatic brake</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_brake_zh.png" alt="充气抱紧" loading="lazy"><img class="zoom en" src="img/lock_brake_en.png" alt="Pneumatic brake" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>把导向板换成"两层薄板夹一层软硅胶"。针穿过硅胶，针和针之间是气道。充气后硅胶壁鼓起来把针箍住，放气就松开。</li>
+<li><b>文献：</b>Huh 等，<a href="https://doi.org/10.1109/LRA.2026.3719197">Pin-Array Gripper with Pneumatic Braking for Delicate Caging Grasps</a>，IEEE RA-L 2026。</li>
+<li><b>原来用在哪：</b>抓又轻又娇嫩的东西，例如草莓。每指 25 根针，充气约 60 kPa，全部锁住合计约 50 N。它的针后面没有弹簧，锁住之后针才围成一个不压物体的笼子。</li>
+<li><b>放到 V13 上：</b>锁得柔和，不怕孔位误差。代价是硅胶要用打印的模具浇注，还要多一路气。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> the guide plate becomes two thin plates with a soft silicone layer between them. The pins pass through the silicone, with air channels between them. Pressure makes the silicone walls bulge and clamp the pins; venting releases them.</li>
+<li><b>Reference:</b> Huh et al., <a href="https://doi.org/10.1109/LRA.2026.3719197">Pin-Array Gripper with Pneumatic Braking for Delicate Caging Grasps</a>, IEEE RA-L 2026.</li>
+<li><b>Original use:</b> light, delicate objects such as strawberries. 25 pins per finger, about 60 kPa, about 50 N with all pins locked. Its pins have no springs; once locked they form a cage that does not squeeze the object.</li>
+<li><b>On V13:</b> a gentle lock that tolerates hole misalignment. The price is silicone cast in a printed mould and one more air line.</li>
+</ul>
+
+<h3><span class="zh">方向二：侧向锁板</span><span class="en">Option 2: lateral lock plate</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_plate_zh.png" alt="侧向锁板" loading="lazy"><img class="zoom en" src="img/lock_plate_en.png" alt="Lateral lock plate" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>把导向板换成三层：两块固定板中间夹一块锁板。锁板横向错开约 1 mm，孔的边缘就把所有针同时卡住。</li>
+<li><b>文献：</b>Noh 和 Dollar，<a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">Pinbot: A Walking Robot with Locking Pin Arrays for Passive Adaptability to Rough Terrains</a>，ICRA 2020；Kato、Uno、Yoshida，<a href="https://arxiv.org/abs/2601.08143">A Pin-Array Structure for Gripping and Shape Recognition of Convex and Concave Terrain Profile</a>，arXiv 2026。</li>
+<li><b>原来用在哪：</b>Pinbot 把针当腿，在崎岖地面上行走，锁住的针撑起整个机器人，用一个小直流电机加连杆推锁板。Kato 等把它用在攀爬机器人的夹爪上抓凹凸不平的岩面，用舵机驱动，保持力 5–10 N，能挂住 500 g。</li>
+<li><b>放到 V13 上：</b>全部可以 3D 打印。推锁板可以用一个小气缸，也可以让机械臂把拨杆往固定的挡柱上蹭一下。风险是孔位有误差时一部分针锁不住，Pinbot 的论文自己也提到了这个问题。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> the guide plate becomes three layers: a lock plate between two fixed plates. Shifting the lock plate sideways by about 1 mm makes the hole edges jam all pins at once.</li>
+<li><b>References:</b> Noh and Dollar, <a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">Pinbot: A Walking Robot with Locking Pin Arrays for Passive Adaptability to Rough Terrains</a>, ICRA 2020; Kato, Uno and Yoshida, <a href="https://arxiv.org/abs/2601.08143">A Pin-Array Structure for Gripping and Shape Recognition of Convex and Concave Terrain Profile</a>, arXiv 2026.</li>
+<li><b>Original use:</b> Pinbot walks on rough ground on its pins; the locked pins carry the whole robot and a small DC motor with a linkage moves the plate. Kato et al. use the idea in a climbing-robot gripper for uneven rock, driven by a servo, holding 5–10 N and a 500 g object.</li>
+<li><b>On V13:</b> everything can be 3D printed. The plate can be moved by a small air cylinder, or by a lever that the robot rubs against a fixed post. The risk: with hole position errors some pins do not lock, a problem the Pinbot paper itself reports.</li>
+</ul>
+
+<h3><span class="zh">方向三：钢球楔块自锁</span><span class="en">Option 3: self-locking ball wedge</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_ball_zh.png" alt="钢球楔块" loading="lazy"><img class="zoom en" src="img/lock_ball_en.png" alt="Ball wedge" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>每根针旁边一条越往后越窄的斜槽，里面一颗小钢球。针被往回推时把钢球带进窄缝，越楔越紧。要让针活动时，用一块解锁板把钢球挡在宽的一头。</li>
+<li><b>文献：</b>Cipolla（通用电气），美国专利 <a href="https://patents.google.com/patent/US4572564">US 4,572,564 Adaptive gripping device</a>，1986；Vranish（NASA），美国专利 <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">US 7,513,546 Conformal gripping device</a>，用成对的滚柱代替钢球。</li>
+<li><b>原来用在哪：</b>工业机器人抓取和夹持各种形状的零件。通用电气的专利每个夹指 9 × 9 共 81 根针，每根针两个方向各一颗钢球，用气缸推解锁板，重复抓取的定位精度是 0.001 英寸（约 0.025 mm）。</li>
+<li><b>放到 V13 上：</b>不通气也一直锁着，不怕孔位误差。但每根针都要加钢球和小弹簧，144 根针零件太多。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> beside every pin there is a pocket that narrows toward the rear, with a small steel ball in it. A pin pushed back drags its ball into the narrow end, where it wedges ever tighter. A release plate keeps the balls at the wide end whenever the pins should move.</li>
+<li><b>References:</b> Cipolla (General Electric), US patent <a href="https://patents.google.com/patent/US4572564">4,572,564, Adaptive gripping device</a>, 1986; Vranish (NASA), US patent <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">7,513,546, Conformal gripping device</a>, which uses pairs of rollers instead of balls.</li>
+<li><b>Original use:</b> gripping and fixturing parts of any shape for industrial robots. The GE patent has 9 × 9 = 81 pins per jaw, one ball per direction on every pin, pneumatic cylinders for the release plate, and regrasping repeatable within 0.001 inch (about 0.025 mm).</li>
+<li><b>On V13:</b> it stays locked without air and tolerates hole misalignment. But every pin needs balls and tiny springs, too many parts for 144 pins.</li>
+</ul>
+
+<h3><span class="zh">方向四：针上加气球</span><span class="en">Option 4: balloons on the pins</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_balloon_zh.png" alt="针上加气球" loading="lazy"><img class="zoom en" src="img/lock_balloon_en.png" alt="Balloons on the pins" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么做：</b>分两步贴合。针先滑动贴住物体，然后给套在每根针上的小气球充气，气球向四周鼓起来，把针和物体之间的空隙填满。它不是把针锁住，而是多一步贴合。</li>
+<li><b>文献：</b>Kemmotsu、Tadakuma、Abe、Watanabe、Tadokoro，<a href="https://doi.org/10.1109/LRA.2024.3455850">Balloon Pin-Array Gripper: Two-Step Shape Adaptation Mechanism for Stable Grasping Against Object Misalignment</a>，IEEE RA-L 2024。</li>
+<li><b>原来用在哪：</b>物体放偏了也能稳定抓住。这一篇只读到了摘要，具体结构以原文为准。</li>
+<li><b>放到 V13 上：</b>可能适合又薄又滑的鱼尾：气球把尾鳍两侧的空隙填满，鱼就不容易在夹爪里挪动。代价是空心的针、气球和一路气。</li>
+</ul>
+<ul class="en">
+<li><b>How it works:</b> two steps of conforming. The pins first slide onto the object, then a small balloon on every pin is inflated and swells sideways, filling the gaps between pins and object. It does not lock the pins; it adds a second conforming step.</li>
+<li><b>Reference:</b> Kemmotsu, Tadakuma, Abe, Watanabe and Tadokoro, <a href="https://doi.org/10.1109/LRA.2024.3455850">Balloon Pin-Array Gripper: Two-Step Shape Adaptation Mechanism for Stable Grasping Against Object Misalignment</a>, IEEE RA-L 2024.</li>
+<li><b>Original use:</b> stable grasping even when the object is misaligned. Only the abstract of this paper was read; the original has the exact structure.</li>
+<li><b>On V13:</b> possibly a fit for the thin, slippery tail: balloons would fill the gaps beside the tail fin so the fish cannot shift in the gripper. The price is hollow pins, balloons and one air line.</li>
+</ul>
+
+<h3><span class="zh">相关工作一览</span><span class="en">Related work at a glance</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">针怎么固定</span><span class="en">How the pins are held</span></th><th><span class="zh">文献</span><span class="en">Work</span></th><th><span class="zh">驱动</span><span class="en">Actuation</span></th><th><span class="zh">原来的应用</span><span class="en">Original use</span></th></tr>
+<tr><td><span class="zh">不锁，每根针一根弹簧</span><span class="en">No lock, a spring per pin</span></td><td><b>V13</b><span class="zh">（本页）</span><span class="en"> (this page)</span></td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">从桶里夹整条鱼，鱼比夹爪大，重量由托轨承担</span><span class="en">Whole fish from a bucket; the fish is larger than the gripper and rests on rails</span></td></tr>
+<tr><td><span class="zh">不锁，每根针一根弹簧</span><span class="en">No lock, a spring per pin</span></td><td>Lee et al., <a href="https://ieeexplore.ieee.org/abstract/document/11220224/">T-RO 2025</a></td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">通用抓取和使用工具；物体 10–47 mm，比夹爪小，最大 2.4 kg</span><span class="en">Universal gripping and tool use; objects of 10–47 mm, smaller than the gripper, up to 2.4 kg</span></td></tr>
+<tr><td><span class="zh">不锁，用针的侧面夹</span><span class="en">No lock, gripping with the sides of the pins</span></td><td>Scott, <a href="https://doi.org/10.1017/S0263574700009073">Robotica 1985</a> (Omnigripper)</td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">最早的针阵列通用夹爪</span><span class="en">The first pin-array universal gripper</span></td></tr>
+<tr><td><span class="zh">充气的硅胶把针箍住</span><span class="en">Inflated silicone clamps the pins</span></td><td>Huh et al., <a href="https://doi.org/10.1109/LRA.2026.3719197">RA-L 2026</a></td><td><span class="zh">气</span><span class="en">air</span></td><td><span class="zh">娇嫩的轻物体（草莓）</span><span class="en">Light, delicate objects (strawberries)</span></td></tr>
+<tr><td><span class="zh">锁板横向错开，摩擦卡死</span><span class="en">Lock plate shifted sideways, friction jam</span></td><td>Noh &amp; Dollar, <a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">ICRA 2020</a> (Pinbot)</td><td><span class="zh">小电机</span><span class="en">small motor</span></td><td><span class="zh">在崎岖地面行走的机器人</span><span class="en">A robot walking on rough terrain</span></td></tr>
+<tr><td><span class="zh">可动夹持板横向移动</span><span class="en">Movable holder shifted sideways</span></td><td>Kato et al., <a href="https://arxiv.org/abs/2601.08143">arXiv 2026</a></td><td><span class="zh">舵机</span><span class="en">servo</span></td><td><span class="zh">攀爬机器人抓岩面，并感知地形</span><span class="en">Climbing robots gripping rock and sensing its shape</span></td></tr>
+<tr><td><span class="zh">钢球楔块自锁</span><span class="en">Self-locking ball wedge</span></td><td>Cipolla (GE), <a href="https://patents.google.com/patent/US4572564">US 4,572,564</a>, 1986</td><td><span class="zh">气缸解锁</span><span class="en">cylinders to unlock</span></td><td><span class="zh">工业零件的抓取和夹持</span><span class="en">Gripping and fixturing industrial parts</span></td></tr>
+<tr><td><span class="zh">滚柱楔块自锁</span><span class="en">Self-locking rollers</span></td><td>Vranish (NASA), <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">US 7,513,546</a></td><td><span class="zh">撞块和永磁铁</span><span class="en">striker and magnets</span></td><td><span class="zh">保形夹持工件</span><span class="en">Conformal gripping of work pieces</span></td></tr>
+<tr><td><span class="zh">椭圆截面的针相对转动，互相卡住</span><span class="en">Elliptical pins rotate against each other and jam</span></td><td>Mo &amp; Zhang, <a href="https://doi.org/10.1177/1729881419834781">IJARS 2019</a></td><td><span class="zh">一个电机</span><span class="en">one motor</span></td><td><span class="zh">通用夹爪，抓各种形状的物体</span><span class="en">Universal gripper for objects of many shapes</span></td></tr>
+<tr><td><span class="zh">针上的气球充气，二次贴合</span><span class="en">Balloons on the pins inflate, second conforming step</span></td><td>Kemmotsu et al., <a href="https://doi.org/10.1109/LRA.2024.3455850">RA-L 2024</a></td><td><span class="zh">气</span><span class="en">air</span></td><td><span class="zh">物体放偏时也能稳定抓取</span><span class="en">Stable grasping of misaligned objects</span></td></tr>
+</table></div>
+<p class="muted zh">和这些工作相比，V13 的不同在于：鱼比夹爪大得多，又湿又软，所以重量交给托轨，针只负责围住和贴合。表里 Scott 1985、Mo 和 Zhang 2019、Kemmotsu 2024 三篇只读了摘要。</p>
+<p class="muted en">What sets V13 apart from these: the fish is much larger than the gripper, wet and soft, so the rails take the weight and the pins only fence and conform. For Scott 1985, Mo and Zhang 2019 and Kemmotsu 2024 only the abstracts were read.</p>
+</section>
+<section id="s-draw">
+<h2><span class="no">07</span><span class="zh">逐张工程图讲解</span><span class="en">The drawing, view by view</span></h2>
+<p class="zh">整张图在这一页的最前面。这里把主配置那张图上的每个视图单独放大，说明它画的是什么、每个尺寸是什么意思。图上的文字是英文，点任何一张图都可以放大看。</p>
+<p class="en">The full sheet is at the top of this page. Here each view of the main-configuration sheet is enlarged, with what it shows and what each dimension means. Click any image to enlarge it.</p>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_front.png" alt="Front view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">主视图（FRONT）</span><span class="en">Front view</span></h3>
+  <p class="zh">顺着托轨的方向看，两根手指一左一右挂在夹爪本体的两块安装板上，这是看开口尺寸最重要的一张。</p>
+  <dl class="kv zh">
+    <dt class="dim">262</dt><dd>手指张开时两块安装板内侧的距离；合拢时是 162，行程 100。</dd>
+    <dt class="dim">142</dt><dd>张开时两侧针尖的距离；合拢时只剩 42，所以能碰到 43 mm 高的尾柄。</dd>
+    <dt class="dim">170</dt><dd>张开时两条托轨内缘的距离；合拢时 70。鱼头最宽 138，能从 170 里穿过去。</dd>
+    <dt class="dim">348</dt><dd>张开时的总宽，包含两侧向外伸出的弹簧座。</dd>
+    <dt class="dim">205 / 293</dt><dd>手指从安装面往下的长度 / 从托轨底到转接板顶的总高。</dd>
+    <dt class="dim">10 / 25</dt><dd>托轨厚度 / 托轨上方导向壁的高度。</dd>
+    <dt class="dim">53 / 40</dt><dd>弹簧座在手指杆外侧伸出的长度 / 针在内侧伸出的长度。</dd>
+  </dl>
+  <p class="en">Looking along the rails. The two fingers hang from the gripper's two finger plates. This is the view for the opening dimensions.</p>
+  <dl class="kv en">
+    <dt class="dim">262</dt><dd>Distance between the inner faces of the finger plates when open; 162 when closed, so 100 of stroke.</dd>
+    <dt class="dim">142</dt><dd>Distance between the pin tips when open; 42 when closed, which is why they reach a 43 mm tail stem.</dd>
+    <dt class="dim">170</dt><dd>Distance between the inner edges of the rails when open; 70 when closed. The head is 138 at its widest and passes through 170.</dd>
+    <dt class="dim">348</dt><dd>Overall width when open, including the spring blocks that stick out on both sides.</dd>
+    <dt class="dim">205 / 293</dt><dd>Finger length below its mounting face / overall height from rail bottom to adapter top.</dd>
+    <dt class="dim">10 / 25</dt><dd>Rail thickness / height of the guide wall above the rail.</dd>
+    <dt class="dim">53 / 40</dt><dd>How far the spring block sticks out behind the bar / how far the pins stand proud in front of it.</dd>
+  </dl></div>
+</div>
+
+<div class="view">
+  <figure class="grid2" style="grid-template-columns:1fr 1fr"><div class="plate pad"><img class="zoom" src="img/d1_left.png" alt="Left view" loading="lazy"></div><div class="plate pad"><img class="zoom" src="img/d1_right.png" alt="Right view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">左视图和右视图（LEFT / RIGHT）</span><span class="en">Left and right views</span></h3>
+  <p class="zh">从手指的外侧正对着一根手指看。能看到手指杆的宽度、两个窗口的位置和底部的托轨。左视图带尺寸；右视图是另一侧，能看到进气口那一面的接头和转接板上卡气管的两个耳朵。</p>
+  <dl class="kv zh">
+    <dt class="dim">72</dt><dd>手指杆宽度。杆的外侧左右各有一条 10 × 10 的加强筋，中间正好留出 52 宽的窗口。</dd>
+    <dt class="dim">52 × 74</dt><dd>每个窗口的尺寸。上下两个窗口一模一样，中间隔 12 mm。</dd>
+    <dt class="dim">30</dt><dd>托轨上表面到下窗口下沿的距离。</dd>
+    <dt class="dim">120</dt><dd>托轨长度，两端敞开，侧躺的鱼身可以顺着穿过去。</dd>
+  </dl>
+  <p class="en">Looking straight at one finger from outside. They show the bar width, where the two bays sit and the rail at the bottom. The left view carries the dimensions. The right view is the other side, where the air fittings and the two tube-clip ears of the adapter are visible.</p>
+  <dl class="kv en">
+    <dt class="dim">72</dt><dd>Bar width. Two 10 × 10 ribs on the outside leave exactly a 52 wide bay between them.</dd>
+    <dt class="dim">52 × 74</dt><dd>Size of each bay. The two bays are identical, with a 12 mm bridge between them.</dd>
+    <dt class="dim">30</dt><dd>From the top of the rail to the bottom of the lower bay.</dd>
+    <dt class="dim">120</dt><dd>Rail length. Both ends are open so that the body of a fish lying on its side can pass through.</dd>
+  </dl></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_back.png" alt="Back view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">后视图（BACK）</span><span class="en">Back view</span></h3>
+  <p class="zh">从主视图的背面看。和主视图左右镜像，区别是这一面没有进气口和接头。用它确认气管只从一侧走，另一侧是干净的，可以贴近桶壁。</p>
+  <p class="en">The front view seen from behind, mirrored. This side has no air ports or fittings. It confirms that the tubes run on one side only, so the other side is clean and can come close to the bucket wall.</p></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_top.png" alt="Top view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">俯视图（TOP，机械臂法兰一侧）</span><span class="en">Top view (robot flange side)</span></h3>
+  <p class="zh">从机械臂那一头往下看，最上面是转接板。虚线圆是 FR5 法兰的螺孔分布圆。</p>
+  <dl class="kv zh">
+    <dt class="dim">140 × 65</dt><dd>转接板外形，厚 15。</dd>
+    <dt class="dim">4 × M6, Ø50</dt><dd>FR5 法兰的四个螺孔，分布在直径 50 的圆上，45° 方向；另有一个 Ø6 定位销孔和 Ø31.5 的定心凸台。</dd>
+    <dt class="dim">4 × M6</dt><dd>外圈四个孔把转接板拧到夹爪本体顶面（孔距 120 × 52）。</dd>
+  </dl>
+  <p class="en">Looking down from the robot side. The adapter plate is on top. The dashed circle is the bolt circle of the FR5 flange.</p>
+  <dl class="kv en">
+    <dt class="dim">140 × 65</dt><dd>Adapter outline, 15 thick.</dd>
+    <dt class="dim">4 × M6, Ø50</dt><dd>The four flange bolts on a 50 mm circle at 45°, plus a Ø6 locating pin and a Ø31.5 centring boss.</dd>
+    <dt class="dim">4 × M6</dt><dd>The four outer holes bolt the adapter to the top of the gripper body (120 × 52 pattern).</dd>
+  </dl></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_bottom.png" alt="Bottom view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">仰视图（BOTTOM，鱼看到的那一面）</span><span class="en">Bottom view (what the fish sees)</span></h3>
+  <p class="zh">从下往上看。两条托轨之间就是鱼要穿过的开口，张开时 170 宽、120 长。每条托轨的两端各有一个向内拐的小角（共四个），鱼被夹住后卡在它最宽处的后面，不会顺着托轨滑出去。中间一排排的线是针。</p>
+  <p class="en">Looking up from below. The opening between the two rails is where the fish passes: 170 wide when open, 120 long. Each rail ends in a small horn that turns inward (four in total). Once the fish is gripped they sit behind its widest line, so it cannot slide out along the rails. The rows of lines in the middle are the pins.</p></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_iso.png" alt="Isometric view" loading="lazy"></div></figure>
+  <div><h3><span class="zh">轴测图（ISOMETRIC）</span><span class="en">Isometric view</span></h3>
+  <p class="zh">帮助把六个平面视图在脑子里拼成立体。能看清手指是一根竖杆加底部一条横着的托轨，针从下窗口伸向中间，弹簧座挂在手指杆的外侧。</p>
+  <p class="en">It helps to assemble the six flat views into a solid. Each finger is a vertical bar with a horizontal rail at the bottom; the pins reach from the lower bay toward the centre and the spring block hangs on the outside of the bar.</p></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_detailA.png" alt="Detail A" loading="lazy"></div></figure>
+  <div><h3><span class="zh">详图 A：沿一排针的剖面（1.5:1）</span><span class="en">Detail A: section along one pin row (1.5:1)</span></h3>
+  <p class="zh">这张图说明一根针是怎么工作的。画的是左手指，鱼在右边（棕色曲线是鱼的轮廓）。</p>
+  <ul class="zh">
+    <li><b>针</b>就是一颗 M3 × 50 的内六角螺丝，螺丝头朝后。螺丝头（Ø5.5）既是弹簧的座，也是限位：它被导向板挡住，针就不会掉出来。</li>
+    <li><b>导向板</b>厚 10，正好填满手指的窗口，上面打 Ø3.4 的孔让螺丝杆穿过。</li>
+    <li><b>弹簧座</b>在导向板后面，有 72 个 Ø5.9 的孔，每个孔里一根弹簧，孔与孔之间的壁约 1.1 mm。</li>
+    <li><b>后盖</b>厚 2，把弹簧压在里面。弹簧只是被关在孔里，没有固定。</li>
+    <li>针在手指内侧伸出 <span class="dim">40</span>，最多能退回 <span class="dim">38</span>；弹簧腔深 <span class="dim">51</span>；从后盖到针尖总长 <span class="dim">103</span>。</li>
+    <li>弹簧很软：静止时约 0.15 N，压到底约 0.7 N。</li>
+  </ul>
+  <p class="en">This view explains how one pin works. It shows the left finger; the fish is on the right (the brown curve is its outline).</p>
+  <ul class="en">
+    <li><b>The pin</b> is an M3 × 50 socket-head cap screw with its head at the back. The head (Ø5.5) is both the spring seat and the end stop: the guide plate holds it, so the pin cannot fall out.</li>
+    <li><b>The guide plate</b> is 10 thick and fills the bay. It has Ø3.4 holes for the screw shanks.</li>
+    <li><b>The spring body</b> sits behind it with 72 pockets of Ø5.9, one spring in each, and walls of about 1.1 mm between them.</li>
+    <li><b>The rear cover</b> is 2 thick and keeps the springs in. The springs are only trapped, not fastened.</li>
+    <li>A pin stands <span class="dim">40</span> proud and can retreat up to <span class="dim">38</span>; the spring chamber is <span class="dim">51</span> deep; from rear cover to pin tip is <span class="dim">103</span>.</li>
+    <li>The spring is soft: about 0.15 N at rest and about 0.7 N fully pushed.</li>
+  </ul></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad" style="max-width:420px"><img class="zoom" src="img/d1_detailB.png" alt="Detail B" loading="lazy"></div></figure>
+  <div><h3><span class="zh">详图 B：从鱼那一侧看模块正面（1:1）</span><span class="en">Detail B: module face seen from the fish (1:1)</span></h3>
+  <p class="zh">72 根针交错排列：7 根一排和 6 根一排交替，共 11 排。横向间距 7，纵向间距 6.5，最近的两根针中心相距 7.4，这是 Ø5.5 的螺丝头能排下的最密排法。针区 42 × 65，窗口 52 × 74。虚线框是手指杆外侧的螺丝法兰，四角是 4 颗 M3。</p>
+  <p class="en">72 pins in a staggered field: rows of 7 and 6 alternate, 11 rows in all. Pitch is 7 across and 6.5 down, so the nearest centres are 7.4 apart, the densest packing the Ø5.5 screw heads allow. The field is 42 × 65 in a 52 × 74 bay. The dashed frame is the screw flange on the outside of the bar, with four M3 screws at its corners.</p></div>
+</div>
+
+<div class="view">
+  <figure><div class="plate pad"><img class="zoom" src="img/d1_circuit.png" alt="Pneumatic circuit" loading="lazy"></div></figure>
+  <div><h3><span class="zh">气路图</span><span class="en">Pneumatic circuit</span></h3>
+  <p class="zh">主配置只有夹爪本身用气：空压机 0.7 MPa → 过滤减压阀调到 0.6 MPa → 一个两位五通电磁阀（由 FR5 的数字输出 DO0 控制）→ 夹爪的 A、B 两个 M5 气口，用 6 mm 气管。弹簧针和盖板都是被动件，不接气。</p>
+  <p class="en">In the main configuration only the gripper itself uses air: compressor at 0.7 MPa → filter-regulator set to 0.6 MPa → one 5/2 solenoid valve (switched by FR5 digital output DO0) → the gripper's two M5 ports A and B through 6 mm tube. Spring pins and covers are passive and need no air.</p></div>
+</div>
+
+<h3><span class="zh">关键位置表</span><span class="en">Key positions</span></h3>
+<p class="zh">夹爪只有开和合两个位置，夹到鱼时停在中间某处。下表是左右两侧之间的距离。</p>
+<p class="en">The gripper only knows open and closed; on a fish it stops somewhere in between. The table gives the distance between the left and right side.</p>
+<div class="tbl"><table>
+<tr><th><span class="zh">手指开口</span><span class="en">Finger gap</span></th><th class="n"><span class="zh">手指杆内侧</span><span class="en">Bar faces</span></th><th class="n"><span class="zh">针尖</span><span class="en">Pin tips</span></th><th class="n"><span class="zh">托轨内缘</span><span class="en">Rail edges</span></th><th><span class="zh">说明</span><span class="en">Meaning</span></th></tr>
+<tr><td class="n">162</td><td class="n">122</td><td class="n">42</td><td class="n">70</td><td><span class="zh">完全合拢。针尖 42，能夹到 43 高的尾柄。</span><span class="en">Fully closed. Pin tips at 42 reach the 43 mm tail stem.</span></td></tr>
+<tr><td class="n">192</td><td class="n">152</td><td class="n">72</td><td class="n">100</td><td><span class="zh">夹在鱼头后面：托轨卡在约 100 宽的颈部，138 宽的鱼头把每侧的针推回约 33（行程 38）。</span><span class="en">On a head: the rails sit on the neck (about 100 wide) and the 138 mm head pushes the pins back about 33 on each side (travel 38).</span></td></tr>
+<tr><td class="n">262</td><td class="n">222</td><td class="n">142</td><td class="n">170</td><td><span class="zh">完全张开。138 宽的鱼头能从托轨之间和针尖之间穿过。</span><span class="en">Fully open. The 138 mm head passes between the rails and between the pin tips.</span></td></tr>
+</table></div>
+<p class="muted zh">鱼的尺寸（75% 鲶鱼）：头宽 138，颈宽 100，尾柄高 43 × 厚 28，尾鳍高 118，侧躺时身体 150 × 97。单位都是 mm。</p>
+<p class="muted en">Fish dimensions (75 % catfish): head 138 wide, neck 100, tail stem 43 high × 28 thick, tail fin 118 high, body lying on its side 150 × 97. All in mm.</p>
+
+<h3 id="other-sheets"><span class="zh">另外三种配置的图</span><span class="en">Sheets for the other three configurations</span></h3>
+<p class="zh">这三种配置只画了图，<b>没有仿真，也没有试过</b>。它们的六视图和主配置基本一样，区别在窗口里的模块，所以这里只放详图。</p>
+<p class="en">These three are <b>drawn only, not simulated and not tested</b>. Their six views are almost the same as the main configuration; the difference is the module in the bay, so only the details are shown here.</p>
+<h4><span class="zh">图 2：吸盘模块</span><span class="en">Sheet 2: suction module</span></h4>
+<div class="grid2">
+<figure><div class="plate pad"><img class="zoom" src="img/d2_detailA.png" alt="Suction module section" loading="lazy"></div><figcaption><span class="zh">剖面：每根手指 6 个 Ø20 硅胶波纹吸盘，伸出 18，背后是一块带内部气道的打印歧管板，一个 4 mm 接头接真空管。</span><span class="en">Section: six Ø20 silicone bellows cups per finger, 18 proud, on a printed manifold plate with one internal channel and one 4 mm barb for the vacuum tube.</span></figcaption></figure>
+<figure><div class="plate pad"><img class="zoom" src="img/d2_circuit.png" alt="Suction circuit" loading="lazy"></div><figcaption><span class="zh">气路多了一路：真空发生器（用同一路压缩空气）、集水器、一个两位三通阀（DO1）。图上写的吸力是理论值：−60 kPa 时每个吸盘 19 N，湿鱼按一半算。</span><span class="en">The circuit gains a second branch: a vacuum ejector on the same compressed air, a water trap and a 3/2 valve (DO1). The holding force on the sheet is theoretical: 19 N per cup at −60 kPa, plan with half of that on a wet fish.</span></figcaption></figure>
+</div>
+<p class="zh">用途：吸盘吸住鱼头侧面或托轨上方的鱼身。没解决的问题：湿冷鱼皮上能不能密封、会不会留印、会吸进水；吸盘合拢时相距 86，碰不到尾柄，对尾朝上的鱼没用。</p>
+<p class="en">Purpose: the cups hold the side of the head or the body just above the rails. Open points: the seal on cold wet skin, marks on the skin, water sucked into the line. Closed, the cup lips are 86 apart and do not reach the tail stem, so they do nothing for a tail-up fish.</p>
+<h4><span class="zh">图 3：只有盖板</span><span class="en">Sheet 3: covers only</span></h4>
+<div class="grid2">
+<figure><div class="plate pad"><img class="zoom" src="img/d3_detailA.png" alt="Bay interface section" loading="lazy"></div><figcaption><span class="zh">这张详图画的是窗口的接口本身：窗口 52 × 74 贯穿手指杆，上下各 3 mm 处有 M3 热熔螺母，螺丝中心距 80 × 42。所有模块都用这同一个接口。</span><span class="en">This detail shows the bay interface itself: a 52 × 74 window through the bar with M3 heat-set inserts 3 mm above and below it, screw centres 80 × 42. Every module uses this same interface.</span></figcaption></figure>
+<div><p class="zh">最轻（2.34 kg）、最简单：鱼只靠托轨和导向壁托住。在更早的 V12 仿真里，不装模块时尾朝上的鱼提不起来，头朝上和侧夹能成功。</p><p class="en">The lightest (2.34 kg) and simplest: the fish is carried by the rails and guide walls only. In the earlier V12 simulation a tail-up fish could not be lifted without a module, while head-up and side grasps held.</p></div>
+</div>
+<h4><span class="zh">图 4：针和吸盘合并</span><span class="en">Sheet 4: pins and suction combined</span></h4>
+<div class="grid2">
+<figure><div class="plate pad"><img class="zoom" src="img/d4_detailA.png" alt="Combined module section" loading="lazy"></div><figcaption><span class="zh">一个模块里，下半部分是 39 根弹簧针（对着细的尾柄），上半部分是 2 个吸盘（对着宽的鱼头侧面）。</span><span class="en">One module: 39 sprung pins in the lower half (facing the thin tail stem) and 2 suction cups above them (facing the wide side of the head).</span></figcaption></figure>
+<figure><div class="plate pad" style="max-width:420px"><img class="zoom" src="img/d4_detailB.png" alt="Combined module face" loading="lazy"></div><figcaption><span class="zh">正面排列。代价：针和吸盘都比专用模块少，零件最多、最重（2.73 kg），还要接真空管。</span><span class="en">Face layout. The cost: fewer pins and fewer cups than the dedicated modules, the most parts, the heaviest (2.73 kg), and it needs the vacuum line.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">图</span><span class="en">Sheet</span></th><th><span class="zh">配置</span><span class="en">Configuration</span></th><th class="n"><span class="zh">夹爪重量</span><span class="en">Tool mass</span></th><th class="n"><span class="zh">加 3.7 kg 鱼</span><span class="en">With a 3.7 kg fish</span></th><th><span class="zh">状态</span><span class="en">Status</span></th></tr>
+<tr><td>1</td><td><span class="zh">弹簧针（72 根 / 指）</span><span class="en">Spring pins (72 per finger)</span></td><td class="n">2874 g</td><td class="n">6.57 kg</td><td><span class="pill ok"><span class="zh">已仿真</span><span class="en">simulated</span></span></td></tr>
+<tr><td>2</td><td><span class="zh">吸盘（6 个 / 指）</span><span class="en">Suction (6 cups per finger)</span></td><td class="n">2519 g</td><td class="n">6.22 kg</td><td><span class="pill wait"><span class="zh">只有图</span><span class="en">drawn only</span></span></td></tr>
+<tr><td>3</td><td><span class="zh">只有盖板</span><span class="en">Covers only</span></td><td class="n">2339 g</td><td class="n">6.04 kg</td><td><span class="pill wait"><span class="zh">只有图</span><span class="en">drawn only</span></span></td></tr>
+<tr><td>4</td><td><span class="zh">39 根针 + 2 个吸盘 / 指</span><span class="en">39 pins + 2 cups per finger</span></td><td class="n">2734 g</td><td class="n">6.43 kg</td><td><span class="pill wait"><span class="zh">只有图</span><span class="en">drawn only</span></span></td></tr>
+</table></div>
+<div class="note"><p class="zh"><b>重量要注意：</b>四种配置加上 3.7 kg 的鱼都超过 6 kg。FR5 的额定负载是 5 kg，图纸上按最大 7 kg 核算。真机上能不能带着这个重量正常运动，要对照 FR5 手册确认。</p><p class="en"><b>Watch the mass:</b> with a 3.7 kg fish all four configurations exceed 6 kg. The FR5 is rated for 5 kg; the sheets budget against a 7 kg maximum. Whether the real arm moves properly with this load has to be checked against the FR5 manual.</p></div>
+<p class="zh">四张整图：<a href="img/d1_sheet.png" class="lbx">图 1</a> · <a href="img/d2_sheet.png" class="lbx">图 2</a> · <a href="img/d3_sheet.png" class="lbx">图 3</a> · <a href="img/d4_sheet.png" class="lbx">图 4</a>。A1 幅面的 PDF 在项目的 <span class="mono">drawings/</span> 文件夹里。</p>
+<p class="en">The four full sheets: <a href="img/d1_sheet.png" class="lbx">sheet 1</a> · <a href="img/d2_sheet.png" class="lbx">sheet 2</a> · <a href="img/d3_sheet.png" class="lbx">sheet 3</a> · <a href="img/d4_sheet.png" class="lbx">sheet 4</a>. The A1 PDFs are in the project's <span class="mono">drawings/</span> folder.</p>
+</section>
+<section id="s-parts">
+<h2><span class="no">08</span><span class="zh">每个零件：是什么、怎么做</span><span class="en">Every part: what it is and how it is made</span></h2>
+<p class="zh">整套工具分三类：<span class="pill buy">外购</span> 直接买的标准件；<span class="pill print">打印</span> 用 PETG 3D 打印的零件（密度按 1.27 g/cm³ 算重量）；以及螺丝、气路这些辅料。金属只用在螺丝、弹簧和热熔螺母上，其余都是打印件。打印参数是建议的起点，还没有实际打过。</p>
+<p class="en">The tool has three kinds of parts: <span class="pill buy">bought</span> standard parts; <span class="pill print">printed</span> parts in PETG (masses use 1.27 g/cm³); and fasteners and pneumatics. Metal is used only for screws, springs and heat-set inserts; everything else is printed. Print settings are suggested starting points and have not been tried yet.</p>
+
+<div class="part" id="p-smc">
+  <figure><div class="plate"><img class="zoom" src="img/part_smc_body.jpg" alt="SMC gripper body" loading="lazy"></div></figure>
+  <div><h3><span class="zh">夹爪本体 SMC MHL2-20D2Z</span><span class="en">Gripper body, SMC MHL2-20D2Z</span></h3>
+  <div class="meta"><span class="pill buy"><span class="zh">外购</span><span class="en">bought</span></span> × 1 · 1520 g · <button class="jump" data-go="s-bomfull"><span class="zh">价格和链接 ↓</span><span class="en">price and link ↓</span></button></div>
+  <p class="zh">宽开口气动平行夹爪，缸径 20，双作用，长行程型。两根导杆带着左右两块安装板同步开合，总行程 100 mm。两个 M5 气口在同一个侧面。顶面有 4 个 M6 螺孔（120 × 52）用来装转接板，每块安装板上有 2 个 M6 孔（孔距 30）用来装手指。本项目按样本的 0.5 MPa 时每指 74 N，推算 0.6 MPa 时约 89 N。图里画的是简化外形。</p>
+  <p class="en">A wide-opening pneumatic parallel gripper, bore 20, double acting, long-stroke version. Two guide rods carry the left and right finger plates, which open and close together over 100 mm. Both M5 air ports are on one side face. Four M6 holes in the top face (120 × 52) take the adapter; each finger plate has two M6 holes (30 apart) for a finger. The project uses the catalogue figure of 74 N per finger at 0.5 MPa and scales it to about 89 N at 0.6 MPa. The image shows a simplified envelope.</p></div>
+</div>
+
+<div class="part" id="p-adapter">
+  <figure><div class="plate"><img class="zoom" src="img/part_adapter.jpg" alt="Adapter plate" loading="lazy"></div></figure>
+  <div><h3><span class="zh">转接板（FR5 法兰 → 夹爪）</span><span class="en">Adapter plate (FR5 flange → gripper)</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 1 · 216 g · adapter_FR5_to_MHL2-20.stl</div>
+  <p class="zh">140 × 65 × 15 的板，上面有 Ø31.5 的定心凸台。中间 4 个孔对应 FR5 法兰（4 × M6，Ø50 圆周，45°），螺丝从下面往上拧，头沉在沉孔里，所以<b>要先装法兰螺丝，再装夹爪</b>。外圈 4 个 M6 从上往下把板拧到夹爪顶面。旁边伸出的两个耳朵是卡 6 mm 气管的卡口，让气管贴着板往上走。</p>
+  <p class="zh"><b>怎么做：</b>平放打印，凸台朝上。这块板把整套工具和鱼的重量传给法兰，建议壁数和填充都取高（例如 5 层壁、50% 以上填充）；如果打印件刚度不够，这块板是最适合换成铝板的零件。</p>
+  <p class="en">A 140 × 65 × 15 plate with a Ø31.5 centring boss. The four inner holes match the FR5 flange (4 × M6 on Ø50 at 45°). Those screws go in from below with their heads in counterbores, so <b>fit the flange screws first, then the gripper</b>. Four outer M6 screws go down into the top of the gripper. The two ears are snap-in clips that hold the 6 mm tubes against the plate on their way up.</p>
+  <p class="en"><b>How it is made:</b> printed flat, boss up. This plate carries the whole tool and the fish, so use many walls and high infill (for example 5 walls, 50 % or more). If a printed plate is not stiff enough, this is the best part to replace with aluminium.</p></div>
+</div>
+
+<div class="part" id="p-finger">
+  <figure class="grid2" style="grid-template-columns:1fr 1fr;gap:8px"><div class="plate"><img class="zoom" src="img/part_finger.jpg" alt="Finger, inside" loading="lazy"></div><div class="plate"><img class="zoom" src="img/part_finger_back.jpg" alt="Finger, outside" loading="lazy"></div></figure>
+  <div><h3><span class="zh">手指（左右各一）</span><span class="en">Finger (one left, one right)</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · 255 g <span class="zh">每根</span><span class="en">each</span> · finger_left.stl / finger_right.stl</div>
+  <p class="zh">J 形的一整件，从上到下有四个部分：</p>
+  <ul class="zh">
+    <li><b>安装脚：</b>顶部一小段，用 2 颗 M6 拧在夹爪的安装板上，螺丝头沉在内侧的沉孔里。</li>
+    <li><b>竖杆：</b>72 宽、10 厚，比安装面向内偏 20。外侧两条 10 × 10 的加强筋从上通到下，抗夹紧力时的弯曲。</li>
+    <li><b>两个窗口：</b>52 × 74，贯穿竖杆，用来装模块。</li>
+    <li><b>托轨：</b>底部一条 120 长、10 厚的水平台阶，内缘上方有一道 25 高、向外张开 15 的导向壁，像半个漏斗，鱼头往下进时把它导到中间。两端各有一个向内 6 mm 的小角。</li>
+  </ul>
+  <p class="zh"><b>怎么做：</b>侧躺着平放打印，让层的方向顺着竖杆，这样夹紧时不容易沿层间裂开。所有内角做了 5 mm 圆角。先用 PETG，强度不够再换碳纤维尼龙。打印完在竖杆上每个窗口上下各压 2 个 M3 热熔螺母（每根手指 8 个）。开了两个窗口之后竖杆的强度还没有重新核算。</p>
+  <p class="en">One J-shaped piece with four regions from top to bottom:</p>
+  <ul class="en">
+    <li><b>Foot:</b> a short flange at the top, bolted to the gripper's finger plate with two M6 screws whose heads sit in pockets on the inner face.</li>
+    <li><b>Bar:</b> 72 wide and 10 thick, set 20 inboard of the mounting face. Two 10 × 10 ribs run down its outside against bending under the grip force.</li>
+    <li><b>Two bays:</b> 52 × 74 windows through the bar for the modules.</li>
+    <li><b>Rail:</b> a horizontal ledge at the bottom, 120 long and 10 thick. Along its inner edge stands a guide wall, 25 high and flared outward by 15, like half a funnel that centres the head as it comes down. Each end has a small horn turned 6 mm inward.</li>
+  </ul>
+  <p class="en"><b>How it is made:</b> printed lying on its side so the layers run along the bar and the grip force does not split it between layers. All inside corners have 5 mm fillets. PETG first; carbon-fibre nylon if it is not strong enough. After printing, press two M3 heat-set inserts above and two below each bay (eight per finger). The strength of the bar with two bays has not been re-checked.</p></div>
+</div>
+
+<div class="part" id="p-module">
+  <figure><div class="plate"><img class="zoom" src="img/module_exploded.jpg" alt="Spring-pin module exploded" loading="lazy"></div><figcaption><span class="zh">弹簧针模块从手指外侧拆开。从右到左：后盖、弹簧座、72 根弹簧（橙色）、72 颗螺丝、导向板、手指、针尖的胶帽。</span><span class="en">The spring-pin module taken apart on the outside of the finger. Right to left: rear cover, spring body, 72 springs (orange), 72 screws, guide plate, finger, tip caps.</span></figcaption></figure>
+  <div><h3><span class="zh">弹簧针模块（总览）</span><span class="en">Spring-pin module (overview)</span></h3>
+  <div class="meta">× 2 · 291 g <span class="zh">每个（铝螺丝；不锈钢螺丝 435 g）</span><span class="en">each (aluminium screws; 435 g with stainless)</span></div>
+  <p class="zh">装在每根手指的下窗口。由 3 个打印件（导向板、弹簧座、后盖）加 72 套"螺丝 + 弹簧 + 胶帽"组成。下面逐个说明。</p>
+  <p class="zh"><b>组装顺序：</b></p>
+  <ol class="steps zh">
+    <li>导向板正面朝下放平，把 72 颗 M3 × 50 螺丝从背面插进孔里，螺丝头留在背面。</li>
+    <li>把弹簧座对准套上去，每颗螺丝头落进一个 Ø5.9 的孔。</li>
+    <li>每个孔里放一根弹簧，压在螺丝头上。</li>
+    <li>盖上后盖，用 4 颗 M3 压紧。弹簧这时被预压到约 0.15 N。</li>
+    <li>翻过来，在每根针尖上套一个胶帽。</li>
+    <li>把整个模块从手指外侧塞进下窗口，导向板正面和手指内侧齐平，用 4 颗 M3 × 8 拧进手指上的热熔螺母。</li>
+  </ol>
+  <p class="en">It sits in the lower bay of each finger and consists of three printed parts (guide plate, spring body, rear cover) and 72 sets of screw, spring and cap. Each is described below.</p>
+  <p class="en"><b>Assembly order:</b></p>
+  <ol class="steps en">
+    <li>Lay the guide plate face down and drop the 72 M3 × 50 screws through it from behind, heads at the back.</li>
+    <li>Slide the spring body over them so each screw head sits in a Ø5.9 pocket.</li>
+    <li>Put one spring into each pocket, on the screw head.</li>
+    <li>Close with the rear cover and four M3 screws. This preloads the springs to about 0.15 N.</li>
+    <li>Turn it over and push a cap onto every pin tip.</li>
+    <li>Push the module into the lower bay from the outside of the finger, guide-plate face flush with the inner face of the bar, and fix it with four M3 × 8 screws into the inserts.</li>
+  </ol>
+  <p class="muted zh">还没定的细节：弹簧座怎样和导向板夹在一起，图上只画了后盖的 4 颗 M3，最简单的做法是让这 4 颗螺丝穿过后盖和弹簧座。</p>
+  <p class="muted en">Not yet detailed: how the spring body is clamped to the guide plate. The sheet only shows the four M3 screws of the rear cover; the simplest way is to let those four pass through cover and body.</p></div>
+</div>
+
+<div class="part" id="p-pin">
+  <figure><div class="plate"><img class="zoom" src="img/pin_unit.jpg" alt="One pin: spring, screw, cap" loading="lazy"></div><figcaption><span class="zh">一根针的三个零件：弹簧、螺丝、胶帽。</span><span class="en">The three parts of one pin: spring, screw, cap.</span></figcaption></figure>
+  <div><h3><span class="zh">针 = M3 × 50 螺丝 + 弹簧 + 胶帽</span><span class="en">A pin = M3 × 50 screw + spring + cap</span></h3>
+  <div class="meta"><span class="pill buy"><span class="zh">外购</span><span class="en">bought</span></span> × 144 <span class="zh">套</span><span class="en">sets</span> · <button class="jump" data-go="s-bomfull"><span class="zh">价格和链接 ↓</span><span class="en">price and link ↓</span></button></div>
+  <p class="zh"><b>螺丝：</b>M3 × 50 内六角圆柱头螺丝，头径 5.5。铝的每颗约 1.1 g，不锈钢约 3.1 g；144 颗差 288 g，所以优先用铝。螺纹不起作用，只是借用现成的、又直又光的杆。</p>
+  <p class="zh"><b>弹簧：</b>外径约 5、自由长度约 58 的压缩弹簧，刚度 <b>0.015 N/mm</b>。一定要软：上一版用 0.04 N/mm 时，72 根针合起来的力接近夹爪每指的 89 N，手指合不拢。<b>具体型号还没有从目录里选定。</b></p>
+  <p class="zh"><b>胶帽：</b>套在螺丝尖上的橡胶或硅胶帽，直径约 5，保护鱼皮，也增加一点摩擦。</p>
+  <p class="en"><b>Screw:</b> an M3 × 50 socket-head cap screw with a 5.5 head. Aluminium is about 1.1 g each, stainless about 3.1 g; over 144 screws that is 288 g, so aluminium is preferred. The thread does nothing; the screw is simply a cheap, straight, smooth rod with a head.</p>
+  <p class="en"><b>Spring:</b> a compression spring of about 5 outside diameter and about 58 free length with a rate of <b>0.015 N/mm</b>. It must be soft: with 0.04 N/mm in the previous version the 72 pins together pushed almost as hard as the gripper's 89 N per finger and the fingers could not close. <b>The exact catalogue spring has not been chosen yet.</b></p>
+  <p class="en"><b>Cap:</b> a rubber or silicone cap of about 5 diameter on the screw tip. It protects the skin and adds a little friction.</p></div>
+</div>
+
+<div class="part" id="p-guide">
+  <figure><div class="plate"><img class="zoom" src="img/part_guide_plate.jpg" alt="Guide plate" loading="lazy"></div></figure>
+  <div><h3><span class="zh">导向板</span><span class="en">Guide plate</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · module_springpins_spfront.stl</div>
+  <p class="zh">厚 10 的塞块，正好填满 52 × 74 的窗口，正面和手指内侧齐平；背面带一圈 3 mm 厚的法兰贴在手指外侧，四角 4 个 M3 孔。板上 72 个 Ø3.4 的通孔给螺丝杆导向。它同时挡住螺丝头，是针的前限位。</p>
+  <p class="zh"><b>怎么做：</b>正面朝下平放打印，孔的轴线竖直，这样孔最圆。打完用 3.4 mm 钻头把每个孔过一遍，保证螺丝能自由滑动。</p>
+  <p class="en">A 10 thick plug that fills the 52 × 74 bay with its face flush with the inner face of the bar. A 3 mm flange behind it lies on the outside of the bar with four M3 holes at the corners. Its 72 through holes of Ø3.4 guide the screw shanks. It also stops the screw heads, so it is the forward end stop of the pins.</p>
+  <p class="en"><b>How it is made:</b> printed face down with the hole axes vertical, which gives the roundest holes. Run a 3.4 mm drill through every hole afterwards so the screws slide freely.</p></div>
+</div>
+
+<div class="part" id="p-body">
+  <figure><div class="plate"><img class="zoom" src="img/part_spring_body.jpg" alt="Spring body" loading="lazy"></div></figure>
+  <div><h3><span class="zh">弹簧座</span><span class="en">Spring body</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · module_springpins_spbody.stl</div>
+  <p class="zh">52 × 74 × 48 的块，上面 72 个 Ø5.9 的通孔，孔之间的壁只有约 1.1 mm，像蜂窝。每个孔是一根弹簧的腔，也是螺丝头后退的滑道。它挂在手指外侧，所以夹爪张开时总宽从 316 变成 348。</p>
+  <p class="zh"><b>怎么做：</b>孔的轴线竖直打印。<b>1.1 mm 的薄壁能不能打好是没验证的风险</b>，建议先单独打一小块试。现在是实心的，还可以再减重。</p>
+  <p class="en">A 52 × 74 × 48 block with 72 through pockets of Ø5.9 and walls of only about 1.1 mm between them, like a honeycomb. Each pocket holds one spring and lets the screw head slide back. The block hangs on the outside of the finger, which is why the open width grows from 316 to 348.</p>
+  <p class="en"><b>How it is made:</b> printed with the pocket axes vertical. <b>Whether 1.1 mm walls print well is an unverified risk</b>; print a small test block first. It is solid for now and could be lightened.</p></div>
+</div>
+
+<div class="part" id="p-cover">
+  <figure class="grid2" style="grid-template-columns:1fr 1fr;gap:8px"><div class="plate"><img class="zoom" src="img/part_rear_cover.jpg" alt="Rear cover" loading="lazy"></div><div class="plate"><img class="zoom" src="img/part_bay_cover.jpg" alt="Bay cover" loading="lazy"></div></figure>
+  <div><h3><span class="zh">后盖 和 窗口盖板</span><span class="en">Rear cover and bay cover</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 + × 2 · module_springpins_spcover.stl · module_cover_cover.stl</div>
+  <p class="zh"><b>后盖（左图）：</b>52 × 74 × 2 的平板，4 颗 M3，把弹簧关在弹簧座里。</p>
+  <p class="zh"><b>窗口盖板（右图）：</b>不装模块的窗口用它封上（主配置的上窗）。一体的薄壁盒：3 mm 的面板和手指内侧齐平，2 mm 的壁，背后一圈框形法兰，4 颗 M3。每个 23 g。它让手指内侧保持平整，鱼不会卡进窗口。</p>
+  <p class="zh"><b>怎么做：</b>两个都是平放打印，没有难点。</p>
+  <p class="en"><b>Rear cover (left):</b> a flat 52 × 74 × 2 plate with four M3 screws that keeps the springs inside the spring body.</p>
+  <p class="en"><b>Bay cover (right):</b> closes a bay that carries no module (the upper bay in the main configuration). A one-piece thin-walled tray: a 3 mm skin flush with the inner face of the bar, 2 mm walls, and a frame-shaped flange behind with four M3 screws. 23 g each. It keeps the inner face of the finger smooth so that the fish does not catch in the window.</p>
+  <p class="en"><b>How it is made:</b> both print flat without difficulty.</p></div>
+</div>
+
+<h3 id="p-fast"><span class="zh">螺丝和气路</span><span class="en">Fasteners and pneumatics</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">零件</span><span class="en">Part</span></th><th class="n"><span class="zh">数量</span><span class="en">Qty</span></th><th><span class="zh">用在哪里</span><span class="en">Where it goes</span></th></tr>
+<tr><td>M6 <span class="zh">内六角螺丝</span><span class="en">socket-head screw</span></td><td class="n">12</td><td><span class="zh">4 颗把转接板装到 FR5 法兰，4 颗把转接板装到夹爪顶面（螺孔深 12），4 颗把两根手指装到安装板上。</span><span class="en">4 hold the adapter on the FR5 flange, 4 hold the adapter on the gripper top (12 deep threads), 4 hold the two fingers on the finger plates.</span></td></tr>
+<tr><td>Ø6 <span class="zh">定位销</span><span class="en">dowel pin</span></td><td class="n">1</td><td><span class="zh">法兰和转接板之间定角度。</span><span class="en">Sets the angle between flange and adapter.</span></td></tr>
+<tr><td>M3 × 8 + <span class="zh">热熔螺母</span><span class="en">heat-set insert</span></td><td class="n">16</td><td><span class="zh">每个窗口 4 套，共 4 个窗口。后盖另需 8 颗 M3。</span><span class="en">4 per bay, 4 bays. The rear covers need 8 more M3 screws.</span></td></tr>
+<tr><td><span class="zh">两位五通电磁阀，24 V</span><span class="en">5/2 solenoid valve, 24 V</span></td><td class="n">1</td><td><span class="zh">控制夹爪开合，由 FR5 的 DO0 驱动。</span><span class="en">Opens and closes the gripper, driven by FR5 output DO0.</span></td></tr>
+<tr><td><span class="zh">过滤减压阀</span><span class="en">Filter-regulator</span></td><td class="n">1</td><td><span class="zh">把气压调到 0.6 MPa。</span><span class="en">Sets the pressure to 0.6 MPa.</span></td></tr>
+<tr><td>M5 <span class="zh">弯头快插接头</span><span class="en">elbow push-in fitting</span> + 6 mm <span class="zh">气管</span><span class="en">tube</span></td><td class="n">2</td><td><span class="zh">夹爪的 A、B 两个气口。</span><span class="en">Gripper ports A and B.</span></td></tr>
+<tr><td><span class="zh">空压机，≥ 0.7 MPa</span><span class="en">Compressor, ≥ 0.7 MPa</span></td><td class="n">1</td><td><span class="zh">气源。</span><span class="en">Air supply.</span></td></tr>
+<tr><td><span class="zh">2 mm 硅胶片</span><span class="en">2 mm silicone sheet</span></td><td class="n">—</td><td><span class="zh">贴在托轨和导向壁上当衬垫。仿真里假设有这层衬垫。</span><span class="en">Liner on the rails and guide walls. The simulation assumes this liner is there.</span></td></tr>
+</table></div>
+</section>
+<section id="s-bomfull">
+<h2><span class="no">09</span><span class="zh">详细价格和购买链接</span><span class="en">Detailed prices and links</span></h2>
+<p class="zh">做一套主配置需要的所有东西都在这里：先是自己打印的零件和它们用的材料，然后是要买的零件。每一行都有购买链接；最右边的"说明 ↑"会跳回前面对这个零件的详细介绍。</p>
+<p class="zh">价格都是 <b>2026-12-05</b> 在网页上看到的美元标价，不含运费和税。标"页面"的是从商品页面上读到的；标"搜索结果"的只在搜索摘要里看到，商品页面打不开；标"没找到"就是没找到，没有估价。下单前请再核对一遍。</p>
+<p class="en">Everything one main-configuration tool needs is listed here: first the parts you print and their material, then the parts you buy. Every row has a link; "details ↑" on the right jumps back to the description of that part.</p>
+<p class="en">All prices are list prices in US dollars as seen on <b>2026-12-05</b>, without shipping or tax. "Page" means the price was read on the product page. "Snippet" means it appeared only in a search result and the page itself could not be opened. "Not found" means exactly that; nothing is estimated. Check again before ordering.</p>
+
+<h3><span class="zh">自己打印的零件（材料：PETG）</span><span class="en">Parts you print (material: PETG)</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">零件</span><span class="en">Part</span></th><th class="n"><span class="zh">数量</span><span class="en">Qty</span></th><th class="n"><span class="zh">每个重量</span><span class="en">Mass each</span></th><th><span class="zh">打印文件（cad/parts/）</span><span class="en">Print file (cad/parts/)</span></th><th></th></tr>
+<tr><td><span class="zh">手指</span><span class="en">Finger</span></td><td class="n">2</td><td class="n">255 g</td><td class="mono">finger_left.stl · finger_right.stl</td><td><button class="jump" data-go="p-finger"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">转接板</span><span class="en">Adapter plate</span></td><td class="n">1</td><td class="n">216 g</td><td class="mono">adapter_FR5_to_MHL2-20.stl</td><td><button class="jump" data-go="p-adapter"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">导向板</span><span class="en">Guide plate</span></td><td class="n">2</td><td class="n">55 g</td><td class="mono">module_springpins_spfront.stl</td><td><button class="jump" data-go="p-guide"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">弹簧座</span><span class="en">Spring body</span></td><td class="n">2</td><td class="n">115 g</td><td class="mono">module_springpins_spbody.stl</td><td><button class="jump" data-go="p-body"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">后盖</span><span class="en">Rear cover</span></td><td class="n">2</td><td class="n">10 g</td><td class="mono">module_springpins_spcover.stl</td><td><button class="jump" data-go="p-cover"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">窗口盖板</span><span class="en">Bay cover</span></td><td class="n">2</td><td class="n">23 g</td><td class="mono">module_cover_cover.stl</td><td><button class="jump" data-go="p-cover"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+</table></div>
+<p class="zh"><b>材料：</b>打印件合计约 1.13 kg，买 2 卷 1.75 mm、1 kg 的黑色 PETG 线材：<a href="https://www.matterhackers.com/store/l/petg-black-high-strength-filament-1.75mm/sk/M3MY2VQG">MatterHackers Build PETG</a> 每卷 $20.99，或 <a href="https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/">Prusament PETG</a> 每卷 $25.49（都是页面价格）。两卷约 42–51 美元。</p>
+<p class="en"><b>Material:</b> the printed parts add up to about 1.13 kg, so two 1 kg spools of black 1.75 mm PETG: <a href="https://www.matterhackers.com/store/l/petg-black-high-strength-filament-1.75mm/sk/M3MY2VQG">MatterHackers Build PETG</a> at $20.99 a spool or <a href="https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/">Prusament PETG</a> at $25.49 (both page prices). Two spools cost about $42–51.</p>
+
+<h3><span class="zh">要买的零件</span><span class="en">Parts you buy</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">零件</span><span class="en">Part</span></th><th class="n"><span class="zh">需要</span><span class="en">Need</span></th><th><span class="zh">找到的商品</span><span class="en">Product found</span></th><th class="n"><span class="zh">价格</span><span class="en">Price</span></th><th><span class="zh">来源</span><span class="en">Seen</span></th><th><span class="zh">备注</span><span class="en">Notes</span></th><th></th></tr>
+<tr><td><span class="zh">夹爪本体</span><span class="en">Gripper body</span></td><td class="n">1</td><td><a href="https://automationdistribution.com/smc-mhl2-20d2z-gripper">SMC MHL2-20D2Z</a> · Automation Distribution</td><td class="n">$519.35</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">型号完全一致，缸径 20、行程 100。厂家库存，不是现货。加拿大 <a href="https://proax.ca/en/product/1083578/smcmhl220d2z">Proax</a> 标价 CAD 702.90。SMC 官网的<a href="https://www.smcusa.com/products/MHL2-Z-Air-Gripper-Parallel-Style-Wide-Opening~139194">系列页</a>不显示价格。</span><span class="en">Exact part, bore 20, stroke 100. Factory stock, not on the shelf. <a href="https://proax.ca/en/product/1083578/smcmhl220d2z">Proax</a> in Canada lists CAD 702.90. SMC's own <a href="https://www.smcusa.com/products/MHL2-Z-Air-Gripper-Parallel-Style-Wide-Opening~139194">series page</a> shows no price.</span></td><td><button class="jump" data-go="p-smc"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">针：M3 × 50 螺丝</span><span class="en">Pins: M3 × 50 screws</span></td><td class="n">144</td><td><a href="https://www.albanycountyfasteners.com/socket-head-screws-a2-ss-m3-x-5-x-50m-pt-5040122/">M3 × 50 A2 <span class="zh">不锈钢</span><span class="en">stainless</span></a> · Albany County Fasteners</td><td class="n">$19.00 / 100</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">头径 5.32–5.50。<b>铝的 M3 × 50 没找到</b>（找到的铝螺丝最长 30）。用不锈钢的话每个模块 435 g 而不是 291 g，夹爪总重约 3.16 kg。</span><span class="en">Head 5.32–5.50. <b>No aluminium M3 × 50 was found</b> (the longest aluminium one seen was 30). With stainless each module weighs 435 g instead of 291 g and the tool about 3.16 kg.</span></td><td><button class="jump" data-go="p-pin"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">弹簧</span><span class="en">Springs</span></td><td class="n">144</td><td colspan="4"><span class="zh"><b>没有找到符合要求的现货弹簧</b>，见下面单独的表。</span><span class="en"><b>No stock spring meets the specification.</b> See the separate table below.</span></td><td><button class="jump" data-go="p-pin"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">针尖胶帽</span><span class="en">Tip caps</span></td><td class="n">144</td><td><a href="https://store.stockcap.com/0-125-x-0-500-black-short-cap-100-ct/">StockCap 0.125″ × 0.5″ <span class="zh">乙烯基帽</span><span class="en">vinyl cap</span></a></td><td class="n">$22.41 / 100</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">内径 3.18，套在 3.0 的杆上可能偏松，要试。是 PVC，不是硅胶。</span><span class="en">3.18 inside diameter on a 3.0 rod, so it may be loose; needs a trial. PVC, not silicone.</span></td><td><button class="jump" data-go="p-pin"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>M3 × 8 <span class="zh">螺丝</span><span class="en">screws</span></td><td class="n">24</td><td><a href="https://www.albanycountyfasteners.com/socket-head-screws-a2-ss-m3-x-5-x-8m-ft-5040022/">M3 × 8 A2</a> · Albany County Fasteners</td><td class="n">$4.00 / 100</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">价格读自同一网站相邻尺寸页面上的价目表。</span><span class="en">Price read from the size table on a sibling page of the same site.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>M3 <span class="zh">热熔螺母</span><span class="en">heat-set inserts</span></td><td class="n">16</td><td><a href="https://www.adafruit.com/products/4255">Adafruit 4255</a>, M3 × 4</td><td class="n">$5.95 / 50</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">黄铜，外径 4.2。</span><span class="en">Brass, 4.2 outside diameter.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>M6 <span class="zh">螺丝</span><span class="en">screws</span></td><td class="n">12</td><td><a href="https://www.albanycountyfasteners.com/socket-head-screws-a2-ss-m6-x-10-x-12m-ft-5070022/">M6 × 12</a> / <a href="https://www.albanycountyfasteners.com/socket-head-screws-a2-ss-m6-x-10-x-16m-ft-5070042/">M6 × 16</a> A2 · Albany County Fasteners</td><td class="n">$0.25 / $0.28</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">A2 不锈钢，不是 12.9 级。每处用多长要对着零件量。</span><span class="en">A2 stainless, not class 12.9. Measure the length needed at each joint.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>Ø6 <span class="zh">定位销</span><span class="en">dowel pin</span></td><td class="n">1</td><td><a href="https://www.motion.com/products/sku/11689906">6 × 20</a> · Motion</td><td class="n">$0.58</td><td><span class="zh">搜索结果</span><span class="en">snippet</span></td><td><span class="zh">没有找到页面上明码标价的单件定位销。</span><span class="en">No page with a clear single-piece price was found.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">2 mm 硅胶片</span><span class="en">2 mm silicone sheet</span></td><td class="n">1</td><td><a href="https://www.zoro.com/zoro-select-rubbersheet-silicone-12inl-12inw-bulk-rs-s50fda-422/i/G202585807/">2 mm × 12″ × 12″, 50A</a> · Zoro</td><td class="n">$30.99</td><td><span class="zh">搜索结果</span><span class="en">snippet</span></td><td><span class="zh">厚度对，是否带背胶没有确认。</span><span class="en">Right thickness; whether it is adhesive-backed is not confirmed.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">两位五通电磁阀 24 V</span><span class="en">5/2 valve, 24 V</span></td><td class="n">1</td><td><a href="https://www.mrosupply.com/hydraulics-and-pneumatics/6430636_sy3120-5lz-m5_smc/">SMC SY3120-5LZ-M5</a> · MROSupply</td><td class="n">$57.57</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">M5 气口。带安装脚的 <a href="https://automationdistribution.com/sy3120-5lzd-m5-f1/">SY3120-5LZD-M5-F1</a> 标价 $53.65。</span><span class="en">M5 ports. The <a href="https://automationdistribution.com/sy3120-5lzd-m5-f1/">SY3120-5LZD-M5-F1</a> with foot bracket lists $53.65.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">过滤减压阀</span><span class="en">Filter-regulator</span></td><td class="n">1</td><td><a href="https://automationdistribution.com/smc-aw20-n02bg-z-b/">SMC AW20-N02BG-Z-B</a> · Automation Distribution</td><td class="n">$54.00</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">1/4 NPT，带表和支架，0.05–0.85 MPa。</span><span class="en">1/4 NPT, with gauge and bracket, 0.05–0.85 MPa.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>M5 <span class="zh">弯头接头，6 mm 管</span><span class="en">elbow fitting, 6 mm tube</span></td><td class="n">2</td><td><a href="https://automationdistribution.com/smc-kq2l06-m5a-pack-of-10/">SMC KQ2L06-M5A</a> · Automation Distribution</td><td class="n">$33.00 / 10</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">只按 10 个一包卖。</span><span class="en">Sold in packs of 10 only.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td>6 mm <span class="zh">聚氨酯气管</span><span class="en">polyurethane tube</span></td><td class="n">5 m</td><td><a href="https://automationdistribution.com/tu0604b-20/">SMC TU0604B-20</a> · Automation Distribution</td><td class="n">$26.60 / 20 m</td><td><span class="zh">页面</span><span class="en">page</span></td><td></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+<tr><td><span class="zh">空压机</span><span class="en">Compressor</span></td><td class="n">1</td><td><a href="https://californiaairtools.com/product/california-air-tools-light-ultra-quiet-1p1060s-portable-air-compressor/">California Air Tools 1P1060S</a></td><td class="n">$169.00</td><td><span class="zh">页面</span><span class="en">page</span></td><td><span class="zh">无油，储气罐约 3.8 L，最高约 0.83 MPa，56 dB，110 V。</span><span class="en">Oil-free, about 3.8 L tank, about 0.83 MPa maximum, 56 dB, 110 V.</span></td><td><button class="jump" data-go="p-fast"><span class="zh">说明 ↑</span><span class="en">details ↑</span></button></td></tr>
+</table></div>
+<p class="zh"><b>合计：</b>把上表里从页面上读到的价格按需要的包数加起来（螺丝 2 包、胶帽 2 包），再加 2 卷线材，大约 <b>1000 美元</b>，其中夹爪本体占一半多。这个数不含弹簧、硅胶片、定位销、运费和税，也不含机械臂。</p>
+<p class="en"><b>Total:</b> adding the page prices above for the packs needed (two packs of screws, two of caps) plus two spools of filament gives about <b>US$1,000</b>, more than half of it the gripper body. This leaves out the springs, the silicone sheet, the dowel pin, shipping and tax, and the robot.</p>
+
+<h3><span class="zh">弹簧：还没有合适的现货</span><span class="en">Springs: no suitable stock part yet</span></h3>
+<p class="zh">设计要求是外径约 5（要放进 5.9 的孔、套在 3 的杆上）、自由长度约 58、行程至少 38、刚度约 0.015 N/mm。查到的目录里没有一根弹簧同时满足，最接近的几根都只有一半长：</p>
+<p class="en">The design asks for about 5 outside diameter (to fit a 5.9 pocket over a 3 rod), about 58 free length, at least 38 of travel and about 0.015 N/mm. No single catalogue spring meets all of this; the closest ones are only half as long:</p>
+<div class="tbl"><table>
+<tr><th><span class="zh">弹簧</span><span class="en">Spring</span></th><th class="n"><span class="zh">外径</span><span class="en">OD</span></th><th class="n"><span class="zh">自由长度</span><span class="en">Free length</span></th><th class="n"><span class="zh">刚度</span><span class="en">Rate</span></th><th class="n"><span class="zh">可用行程</span><span class="en">Travel</span></th><th class="n"><span class="zh">价格</span><span class="en">Price</span></th><th><span class="zh">差在哪里</span><span class="en">Shortfall</span></th></tr>
+<tr><td><a href="https://www.federnshop.com/en/products/compression_springs/vd-011z-01.html">Gutekunst VD-011Z-01</a><br><span class="muted"><span class="zh">不锈钢 1.4310</span><span class="en">stainless 1.4310</span></span></td><td class="n">4.65</td><td class="n">29.2</td><td class="n">0.022 N/mm</td><td class="n">21.1</td><td class="n">€0.19 @ 250</td><td><span class="zh">直径和刚度合适，长度和行程只有一半。</span><span class="en">Diameter and rate fit; length and travel are half.</span></td></tr>
+<tr><td><a href="https://www.leespring.com/product/compression-spring-lp010a06s316-stainless-steel-type-316">Lee Spring LP 010A 06 S316</a></td><td class="n">5.54</td><td class="n">31.75</td><td class="n">0.018 N/mm</td><td class="n">27.4</td><td class="n">$2.04 @ 100</td><td><span class="zh">厂家建议的孔径 5.94，比现在的 5.9 略大；长度不够。</span><span class="en">The maker suggests a 5.94 hole, slightly more than our 5.9; too short.</span></td></tr>
+<tr><td><a href="https://www.mcmaster.com/products/cut-to-length-compression-springs/">McMaster 9663K53</a><br><span class="muted"><span class="zh">可剪裁的长弹簧</span><span class="en">cut-to-length stock</span></span></td><td class="n">4.78</td><td class="n"><span class="zh">自己剪</span><span class="en">cut</span></td><td class="n">≈ 0.062 N/mm</td><td class="n">—</td><td class="n"><span class="zh">未显示</span><span class="en">not shown</span></td><td><span class="zh">剪到 57 长时刚度约为目标的 4 倍，太硬。</span><span class="en">Cut to 57 its rate is about four times the target: too stiff.</span></td></tr>
+</table></div>
+<p class="zh"><b>可行的办法（还没试）：</b>每根针上串两根 VD-011Z-01。按弹簧串联计算，总长约 58.4、刚度约 0.011 N/mm、行程约 42，正好落在要求范围内，共需 288 根，按 250 根档约 54 欧元。这是计算值，不是目录数据；另一条路是找弹簧厂定做。</p>
+<p class="en"><b>A workable route (not tried):</b> put two VD-011Z-01 in series on each pin. By the series rule that gives about 58.4 length, about 0.011 N/mm and about 42 of travel, inside the specification; it needs 288 springs, about €54 at the 250 tier. These are calculated figures, not catalogue data. The other route is a custom spring.</p>
+
+<h3><span class="zh">机械臂（不属于夹爪，仅供参考）</span><span class="en">The robot (not part of the gripper, for reference)</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">商品</span><span class="en">Product</span></th><th><span class="zh">卖家</span><span class="en">Seller</span></th><th class="n"><span class="zh">价格</span><span class="en">Price</span></th><th><span class="zh">备注</span><span class="en">Notes</span></th></tr>
+<tr><td>FAIRINO FR5</td><td><a href="https://top3dshop.com/product/fairino-fr5-robotic-arm">Top3DShop</a> (US)</td><td class="n">$6,999.00</td><td><span class="zh">含机械臂、带急停的按钮盒、控制箱、电源线；示教器另购。页面写额定 5 kg、最大 7 kg、臂展 922 mm。</span><span class="en">Arm, button box with emergency stop, control box, power cable; teach pendant separate. The page states 5 kg rated, 7 kg maximum, 922 mm reach.</span></td></tr>
+<tr><td>FAIRINO FR5 IP54</td><td><a href="https://www.welectron.com/Fairino-FR5-Cobot-IP54-Black-Robot-Arm">Welectron</a> (DE)</td><td class="n">€6,544.00</td><td><span class="zh">含 19% 增值税。</span><span class="en">Includes 19 % VAT.</span></td></tr>
+<tr><td>FAIRINO FR5</td><td><a href="https://www.fairino.com/FR/4.html">FAIRINO</a></td><td class="n">—</td><td><span class="zh">官网只能询价。</span><span class="en">Quote on request only.</span></td></tr>
+</table></div>
+
+<h3><span class="zh">吸盘配置额外要买的（图 2 和图 4）</span><span class="en">Extra parts for the suction configurations (sheets 2 and 4)</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">零件</span><span class="en">Part</span></th><th class="n"><span class="zh">需要</span><span class="en">Need</span></th><th><span class="zh">找到的商品</span><span class="en">Product found</span></th><th class="n"><span class="zh">价格</span><span class="en">Price</span></th><th><span class="zh">备注</span><span class="en">Notes</span></th></tr>
+<tr><td><span class="zh">Ø20 硅胶波纹吸盘</span><span class="en">Ø20 silicone bellows cup</span></td><td class="n">12</td><td><a href="https://automationdistribution.com/smc-zp2-tb20mbs-h5-pack-of-1/">SMC ZP2-TB20MBS-H5</a></td><td class="n">$17.40</td><td><span class="zh">M5 外螺纹，不是图上画的宝塔接头；波纹层数页面没写。</span><span class="en">M5 male thread, not the barbed stem on the sheet; the number of bellows folds is not stated.</span></td></tr>
+<tr><td><span class="zh">真空发生器</span><span class="en">Vacuum ejector</span></td><td class="n">1</td><td><a href="https://automationdistribution.com/smc-zu07sa-vacuum-ejector/">SMC ZU07SA</a></td><td class="n">$17.50</td><td><span class="zh">直通式，Ø6 快插，−90 kPa。</span><span class="en">In-line, Ø6 push-in, −90 kPa.</span></td></tr>
+<tr><td><span class="zh">真空过滤器</span><span class="en">Vacuum filter</span></td><td class="n">1</td><td><a href="https://automationdistribution.com/smc-zfc74-b-pack-of-1/">SMC ZFC74-B</a></td><td class="n">$15.35</td><td><span class="zh">只是颗粒过滤器，页面没说能集水；吸进来的水怎么排还要另想办法。</span><span class="en">A particle filter only; the page does not claim a water trap, so water sucked in still needs a solution.</span></td></tr>
+<tr><td><span class="zh">两位三通阀 24 V</span><span class="en">3/2 valve, 24 V</span></td><td class="n">1</td><td><a href="https://automationdistribution.com/syj314-5lz-m5/">SMC SYJ314-5LZ-M5</a></td><td class="n">$41.64</td><td></td></tr>
+<tr><td>4 mm <span class="zh">气管 + Y 型三通</span><span class="en">tube + Y union</span></td><td class="n">—</td><td><a href="https://automationdistribution.com/tu0425b-20/">TU0425B-20</a> + <a href="https://automationdistribution.com/smc-kq2u04-00a-pack-of-10/">KQ2U04-00A</a></td><td class="n">$14.20 + $48.10</td><td><span class="zh">20 m 一卷；三通 10 个一包。</span><span class="en">A 20 m roll; unions in packs of 10.</span></td></tr>
+</table></div>
+</section>
+<section id="s-open">
+<h2><span class="no">10</span><span class="zh">还没验证的事</span><span class="en">Not verified yet</span></h2>
+<ul class="zh">
+<li>没有实物。打印件、弹簧、针的滑动都没有试过。</li>
+<li>三种姿态的抓取都是仿真，每种姿态这一页只展示一组。仿真里的假设：鱼皮摩擦系数 0.15、鱼的软硬、托轨上有硅胶衬垫，都没有用真鱼标定过。</li>
+<li>符合要求的弹簧还没有现货型号；铝的 M3 × 50 螺丝没找到。</li>
+<li>弹簧座 1.1 mm 的薄壁能不能打印；开了两个窗口的手指够不够结实。</li>
+<li>夹爪加鱼超过 6 kg，高于 FR5 的 5 kg 额定负载。</li>
+<li>吸盘和合并模块只有图纸。</li>
+</ul>
+<ul class="en">
+<li>Nothing has been built. Printed parts, springs and the sliding of the pins are untried.</li>
+<li>The three grasps are simulations, one run per pose on this page. Assumptions in the simulation: skin friction 0.15, the stiffness of the fish and a silicone liner on the rails. None is calibrated against a real fish.</li>
+<li>No stock spring meets the specification yet; no aluminium M3 × 50 screw was found.</li>
+<li>Whether the 1.1 mm walls of the spring body print; whether the finger with two bays is strong enough.</li>
+<li>Tool plus fish exceeds 6 kg, above the FR5's 5 kg rated payload.</li>
+<li>The suction and combined modules exist as drawings only.</li>
+</ul>
+</section>
+<section id="s-files">
+<h2><span class="no">11</span><span class="zh">文件在哪里</span><span class="en">Where the files are</span></h2>
+<div class="tbl"><table>
+<tr><th><span class="zh">文件夹</span><span class="en">Folder</span></th><th><span class="zh">内容</span><span class="en">Contents</span></th></tr>
+<tr><td class="mono">drawings/</td><td><span class="zh">四张 A1 工程图，PNG 和 PDF。</span><span class="en">The four A1 sheets as PNG and PDF.</span></td></tr>
+<tr><td class="mono">cad/model.py</td><td><span class="zh">参数化 CAD 源文件（CadQuery）。改一个数，零件、图纸、仿真模型一起变。</span><span class="en">The parametric CAD source (CadQuery). Change one number and parts, drawings and simulation model follow.</span></td></tr>
+<tr><td class="mono">cad/parts/</td><td><span class="zh">每个打印件的 STL 和 STEP，四种配置的整机装配 STEP。</span><span class="en">STL and STEP of every printed part, and STEP assemblies of the four configurations.</span></td></tr>
+<tr><td class="mono">renders/</td><td><span class="zh">四种配置的效果图。</span><span class="en">Renders of the four configurations.</span></td></tr>
+<tr><td class="mono">sim/</td><td><span class="zh">MuJoCo 场景生成和抓取脚本。</span><span class="en">MuJoCo scene builder and grasp script.</span></td></tr>
+<tr><td class="mono">results/</td><td><span class="zh">每组仿真的动图、截图和报告；汇总表 direct_grasp_study_1205.csv。</span><span class="en">Animation, snapshots and report of every run; summary table direct_grasp_study_1205.csv.</span></td></tr>
+<tr><td class="mono">web/</td><td><span class="zh">这个网页和它用到的图片。</span><span class="en">This page and its images.</span></td></tr>
+</table></div>
+<p class="zh">全部文件在 GitHub 仓库里：<a href="https://github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing/tree/main/gripper_design/V13">github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing</a>（<span class="mono">gripper_design/V13/</span>）。完整的仿真结果太大，仓库里只放了汇总表和本页用到的几组。</p>
+<p class="en">All files are in the GitHub repository: <a href="https://github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing/tree/main/gripper_design/V13">github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing</a> (<span class="mono">gripper_design/V13/</span>). The full simulation results are too large; the repository holds the summary tables and the runs used on this page.</p>
+</section>
+</main>
+<footer>
+<span class="zh">抓鱼夹爪 V13 · 设计和仿真阶段 · 2026-12-05 · 所有尺寸单位为 mm，除非另有说明。</span>
+<span class="en">Fish Gripper V13 · design and simulation stage · 2026-12-05 · all dimensions in mm unless stated.</span>
+</footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="x" type="button"><span class="zh">关闭</span><span class="en">Close</span></button><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement, lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  function setLang(l,keep){ if(l!=='zh'&&l!=='en') return; root.setAttribute('data-lang',l); root.setAttribute('lang',l==='zh'?'zh':'en');
+    try{localStorage.setItem('v13lang',l)}catch(e){} if(!keep){ try{location.hash=l}catch(e){} } }
+  var h=(location.hash||'').replace('#',''), saved=null; try{saved=localStorage.getItem('v13lang')}catch(e){}
+  if(h==='en'||h==='zh') setLang(h,true); else if(saved) setLang(saved,true);
+  window.addEventListener('hashchange',function(){var x=(location.hash||'').replace('#',''); if(x==='en'||x==='zh') setLang(x,true);});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-setlang]'); if(b){ setLang(b.getAttribute('data-setlang')); return; }
+    var g=e.target.closest('[data-go]'); if(g){ var el=document.getElementById(g.getAttribute('data-go')); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-52; window.scrollTo({top:y,behavior:'smooth'}); } return; }
+    var a=e.target.closest('a.lbx'); if(a){ e.preventDefault(); open(a.getAttribute('href')); return; }
+    var z=e.target.closest('img.zoom'); if(z){ open(z.getAttribute('data-full')||z.currentSrc||z.src); return; }
+    if(lb.classList.contains('on')){ if(e.target===lbi){ lb.classList.toggle('fit'); } else { close(); } }
+  });
+  function open(src){ lbi.src=src; lb.classList.add('on','fit'); lb.scrollTop=0; }
+  function close(){ lb.classList.remove('on'); lbi.removeAttribute('src'); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  Array.prototype.forEach.call(document.querySelectorAll('img.zoom'),function(i){ i.setAttribute('tabindex','0'); i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ open(i.getAttribute('data-full')||i.src); } }); });
+})();
+</script>
+</body>
+</html>

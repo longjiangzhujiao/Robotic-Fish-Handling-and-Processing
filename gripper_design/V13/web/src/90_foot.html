@@ -1,0 +1,44 @@
+<section id="s-files">
+<h2><span class="no">11</span><span class="zh">文件在哪里</span><span class="en">Where the files are</span></h2>
+<div class="tbl"><table>
+<tr><th><span class="zh">文件夹</span><span class="en">Folder</span></th><th><span class="zh">内容</span><span class="en">Contents</span></th></tr>
+<tr><td class="mono">drawings/</td><td><span class="zh">四张 A1 工程图，PNG 和 PDF。</span><span class="en">The four A1 sheets as PNG and PDF.</span></td></tr>
+<tr><td class="mono">cad/model.py</td><td><span class="zh">参数化 CAD 源文件（CadQuery）。改一个数，零件、图纸、仿真模型一起变。</span><span class="en">The parametric CAD source (CadQuery). Change one number and parts, drawings and simulation model follow.</span></td></tr>
+<tr><td class="mono">cad/parts/</td><td><span class="zh">每个打印件的 STL 和 STEP，四种配置的整机装配 STEP。</span><span class="en">STL and STEP of every printed part, and STEP assemblies of the four configurations.</span></td></tr>
+<tr><td class="mono">renders/</td><td><span class="zh">四种配置的效果图。</span><span class="en">Renders of the four configurations.</span></td></tr>
+<tr><td class="mono">sim/</td><td><span class="zh">MuJoCo 场景生成和抓取脚本。</span><span class="en">MuJoCo scene builder and grasp script.</span></td></tr>
+<tr><td class="mono">results/</td><td><span class="zh">每组仿真的动图、截图和报告；汇总表 direct_grasp_study_1205.csv。</span><span class="en">Animation, snapshots and report of every run; summary table direct_grasp_study_1205.csv.</span></td></tr>
+<tr><td class="mono">web/</td><td><span class="zh">这个网页和它用到的图片。</span><span class="en">This page and its images.</span></td></tr>
+</table></div>
+<p class="zh">全部文件在 GitHub 仓库里：<a href="https://github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing/tree/main/gripper_design/V13">github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing</a>（<span class="mono">gripper_design/V13/</span>）。完整的仿真结果太大，仓库里只放了汇总表和本页用到的几组。</p>
+<p class="en">All files are in the GitHub repository: <a href="https://github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing/tree/main/gripper_design/V13">github.com/longjiangzhujiao/Robotic-Fish-Handling-and-Processing</a> (<span class="mono">gripper_design/V13/</span>). The full simulation results are too large; the repository holds the summary tables and the runs used on this page.</p>
+</section>
+</main>
+<footer>
+<span class="zh">抓鱼夹爪 V13 · 设计和仿真阶段 · 2026-12-05 · 所有尺寸单位为 mm，除非另有说明。</span>
+<span class="en">Fish Gripper V13 · design and simulation stage · 2026-12-05 · all dimensions in mm unless stated.</span>
+</footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="x" type="button"><span class="zh">关闭</span><span class="en">Close</span></button><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement, lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  function setLang(l,keep){ if(l!=='zh'&&l!=='en') return; root.setAttribute('data-lang',l); root.setAttribute('lang',l==='zh'?'zh':'en');
+    try{localStorage.setItem('v13lang',l)}catch(e){} if(!keep){ try{location.hash=l}catch(e){} } }
+  var h=(location.hash||'').replace('#',''), saved=null; try{saved=localStorage.getItem('v13lang')}catch(e){}
+  if(h==='en'||h==='zh') setLang(h,true); else if(saved) setLang(saved,true);
+  window.addEventListener('hashchange',function(){var x=(location.hash||'').replace('#',''); if(x==='en'||x==='zh') setLang(x,true);});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-setlang]'); if(b){ setLang(b.getAttribute('data-setlang')); return; }
+    var g=e.target.closest('[data-go]'); if(g){ var el=document.getElementById(g.getAttribute('data-go')); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-52; window.scrollTo({top:y,behavior:'smooth'}); } return; }
+    var a=e.target.closest('a.lbx'); if(a){ e.preventDefault(); open(a.getAttribute('href')); return; }
+    var z=e.target.closest('img.zoom'); if(z){ open(z.getAttribute('data-full')||z.currentSrc||z.src); return; }
+    if(lb.classList.contains('on')){ if(e.target===lbi){ lb.classList.toggle('fit'); } else { close(); } }
+  });
+  function open(src){ lbi.src=src; lb.classList.add('on','fit'); lb.scrollTop=0; }
+  function close(){ lb.classList.remove('on'); lbi.removeAttribute('src'); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  Array.prototype.forEach.call(document.querySelectorAll('img.zoom'),function(i){ i.setAttribute('tabindex','0'); i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ open(i.getAttribute('data-full')||i.src); } }); });
+})();
+</script>
+</body>
+</html>

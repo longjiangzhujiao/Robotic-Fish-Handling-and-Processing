@@ -1,0 +1,86 @@
+<section id="s-locks">
+<h2><span class="no">06</span><span class="zh">针要不要锁：现在的做法和还可以探索的方向</span><span class="en">Locking the pins: what V13 does now and what could be explored</span></h2>
+<p class="zh"><b>V13 现在不锁针。</b>每根针后面只有一根软弹簧，碰到鱼就退，离开就弹回。鱼的重量由托轨承担，针是横着受力的，所以不锁也能把鱼围住。在仿真里试过"夹住以后把针锁死"，三种姿态的结果几乎没有变化；把针整个拿掉，鱼尾就夹不住了。所以目前的结论是：针要有，但不用锁。</p>
+<p class="en"><b>V13 does not lock its pins.</b> Each pin only sits on a soft spring: it retreats on the fish and springs back when released. The rails carry the weight and the pins are loaded sideways, so they fence the fish in without a lock. In simulation, locking the pins after closing changed almost nothing in the three poses, while removing the pins made the tail-up grasp fail. So for now: the pins are needed, a lock is not.</p>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_spring_zh.png" alt="V13 现在的做法：只有弹簧" loading="lazy"><img class="zoom en" src="img/lock_spring_en.png" alt="V13 today: springs only" loading="lazy"></div>
+<figcaption><span class="zh"><b>现在的做法：只有弹簧，不锁。</b>沿一排针剖开，左边是手指，右边棕色的线是鱼。</span><span class="en"><b>Today: springs only, no lock.</b> Section along one row of pins; the finger is on the left, the brown line on the right is the fish.</span></figcaption></figure>
+<p class="zh">别的针阵列夹爪大多会把针锁住，或者再加一步贴合。下面四类做法以后可以继续探索，比如夹爪要横过来放鱼、或者要搬得更快的时候。<b>四张都是概念图</b>：画在 V13 的弹簧针模块上示意，没有按尺寸设计，也没有仿真，和前面的吸盘模块一样只是方案。</p>
+<p class="en">Most other pin-array grippers do lock their pins or add a second conforming step. The four families below could be explored later, for instance when the gripper has to turn sideways to put the fish down, or when it has to move faster. <b>All four are concept sketches</b> drawn on the V13 spring-pin module: not dimensioned and not simulated, proposals only, like the suction module above.</p>
+
+<h3><span class="zh">方向一：充气抱紧（气动刹车）</span><span class="en">Option 1: pneumatic brake</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_brake_zh.png" alt="充气抱紧" loading="lazy"><img class="zoom en" src="img/lock_brake_en.png" alt="Pneumatic brake" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>把导向板换成"两层薄板夹一层软硅胶"。针穿过硅胶，针和针之间是气道。充气后硅胶壁鼓起来把针箍住，放气就松开。</li>
+<li><b>文献：</b>Huh 等，<a href="https://doi.org/10.1109/LRA.2026.3719197">Pin-Array Gripper with Pneumatic Braking for Delicate Caging Grasps</a>，IEEE RA-L 2026。</li>
+<li><b>原来用在哪：</b>抓又轻又娇嫩的东西，例如草莓。每指 25 根针，充气约 60 kPa，全部锁住合计约 50 N。它的针后面没有弹簧，锁住之后针才围成一个不压物体的笼子。</li>
+<li><b>放到 V13 上：</b>锁得柔和，不怕孔位误差。代价是硅胶要用打印的模具浇注，还要多一路气。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> the guide plate becomes two thin plates with a soft silicone layer between them. The pins pass through the silicone, with air channels between them. Pressure makes the silicone walls bulge and clamp the pins; venting releases them.</li>
+<li><b>Reference:</b> Huh et al., <a href="https://doi.org/10.1109/LRA.2026.3719197">Pin-Array Gripper with Pneumatic Braking for Delicate Caging Grasps</a>, IEEE RA-L 2026.</li>
+<li><b>Original use:</b> light, delicate objects such as strawberries. 25 pins per finger, about 60 kPa, about 50 N with all pins locked. Its pins have no springs; once locked they form a cage that does not squeeze the object.</li>
+<li><b>On V13:</b> a gentle lock that tolerates hole misalignment. The price is silicone cast in a printed mould and one more air line.</li>
+</ul>
+
+<h3><span class="zh">方向二：侧向锁板</span><span class="en">Option 2: lateral lock plate</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_plate_zh.png" alt="侧向锁板" loading="lazy"><img class="zoom en" src="img/lock_plate_en.png" alt="Lateral lock plate" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>把导向板换成三层：两块固定板中间夹一块锁板。锁板横向错开约 1 mm，孔的边缘就把所有针同时卡住。</li>
+<li><b>文献：</b>Noh 和 Dollar，<a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">Pinbot: A Walking Robot with Locking Pin Arrays for Passive Adaptability to Rough Terrains</a>，ICRA 2020；Kato、Uno、Yoshida，<a href="https://arxiv.org/abs/2601.08143">A Pin-Array Structure for Gripping and Shape Recognition of Convex and Concave Terrain Profile</a>，arXiv 2026。</li>
+<li><b>原来用在哪：</b>Pinbot 把针当腿，在崎岖地面上行走，锁住的针撑起整个机器人，用一个小直流电机加连杆推锁板。Kato 等把它用在攀爬机器人的夹爪上抓凹凸不平的岩面，用舵机驱动，保持力 5–10 N，能挂住 500 g。</li>
+<li><b>放到 V13 上：</b>全部可以 3D 打印。推锁板可以用一个小气缸，也可以让机械臂把拨杆往固定的挡柱上蹭一下。风险是孔位有误差时一部分针锁不住，Pinbot 的论文自己也提到了这个问题。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> the guide plate becomes three layers: a lock plate between two fixed plates. Shifting the lock plate sideways by about 1 mm makes the hole edges jam all pins at once.</li>
+<li><b>References:</b> Noh and Dollar, <a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">Pinbot: A Walking Robot with Locking Pin Arrays for Passive Adaptability to Rough Terrains</a>, ICRA 2020; Kato, Uno and Yoshida, <a href="https://arxiv.org/abs/2601.08143">A Pin-Array Structure for Gripping and Shape Recognition of Convex and Concave Terrain Profile</a>, arXiv 2026.</li>
+<li><b>Original use:</b> Pinbot walks on rough ground on its pins; the locked pins carry the whole robot and a small DC motor with a linkage moves the plate. Kato et al. use the idea in a climbing-robot gripper for uneven rock, driven by a servo, holding 5–10 N and a 500 g object.</li>
+<li><b>On V13:</b> everything can be 3D printed. The plate can be moved by a small air cylinder, or by a lever that the robot rubs against a fixed post. The risk: with hole position errors some pins do not lock, a problem the Pinbot paper itself reports.</li>
+</ul>
+
+<h3><span class="zh">方向三：钢球楔块自锁</span><span class="en">Option 3: self-locking ball wedge</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_ball_zh.png" alt="钢球楔块" loading="lazy"><img class="zoom en" src="img/lock_ball_en.png" alt="Ball wedge" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么锁：</b>每根针旁边一条越往后越窄的斜槽，里面一颗小钢球。针被往回推时把钢球带进窄缝，越楔越紧。要让针活动时，用一块解锁板把钢球挡在宽的一头。</li>
+<li><b>文献：</b>Cipolla（通用电气），美国专利 <a href="https://patents.google.com/patent/US4572564">US 4,572,564 Adaptive gripping device</a>，1986；Vranish（NASA），美国专利 <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">US 7,513,546 Conformal gripping device</a>，用成对的滚柱代替钢球。</li>
+<li><b>原来用在哪：</b>工业机器人抓取和夹持各种形状的零件。通用电气的专利每个夹指 9 × 9 共 81 根针，每根针两个方向各一颗钢球，用气缸推解锁板，重复抓取的定位精度是 0.001 英寸（约 0.025 mm）。</li>
+<li><b>放到 V13 上：</b>不通气也一直锁着，不怕孔位误差。但每根针都要加钢球和小弹簧，144 根针零件太多。</li>
+</ul>
+<ul class="en">
+<li><b>How it locks:</b> beside every pin there is a pocket that narrows toward the rear, with a small steel ball in it. A pin pushed back drags its ball into the narrow end, where it wedges ever tighter. A release plate keeps the balls at the wide end whenever the pins should move.</li>
+<li><b>References:</b> Cipolla (General Electric), US patent <a href="https://patents.google.com/patent/US4572564">4,572,564, Adaptive gripping device</a>, 1986; Vranish (NASA), US patent <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">7,513,546, Conformal gripping device</a>, which uses pairs of rollers instead of balls.</li>
+<li><b>Original use:</b> gripping and fixturing parts of any shape for industrial robots. The GE patent has 9 × 9 = 81 pins per jaw, one ball per direction on every pin, pneumatic cylinders for the release plate, and regrasping repeatable within 0.001 inch (about 0.025 mm).</li>
+<li><b>On V13:</b> it stays locked without air and tolerates hole misalignment. But every pin needs balls and tiny springs, too many parts for 144 pins.</li>
+</ul>
+
+<h3><span class="zh">方向四：针上加气球</span><span class="en">Option 4: balloons on the pins</span> <span class="pill wait"><span class="zh">概念</span><span class="en">concept</span></span></h3>
+<figure><div class="plate pad"><img class="zoom zh" src="img/lock_balloon_zh.png" alt="针上加气球" loading="lazy"><img class="zoom en" src="img/lock_balloon_en.png" alt="Balloons on the pins" loading="lazy"></div></figure>
+<ul class="zh">
+<li><b>怎么做：</b>分两步贴合。针先滑动贴住物体，然后给套在每根针上的小气球充气，气球向四周鼓起来，把针和物体之间的空隙填满。它不是把针锁住，而是多一步贴合。</li>
+<li><b>文献：</b>Kemmotsu、Tadakuma、Abe、Watanabe、Tadokoro，<a href="https://doi.org/10.1109/LRA.2024.3455850">Balloon Pin-Array Gripper: Two-Step Shape Adaptation Mechanism for Stable Grasping Against Object Misalignment</a>，IEEE RA-L 2024。</li>
+<li><b>原来用在哪：</b>物体放偏了也能稳定抓住。这一篇只读到了摘要，具体结构以原文为准。</li>
+<li><b>放到 V13 上：</b>可能适合又薄又滑的鱼尾：气球把尾鳍两侧的空隙填满，鱼就不容易在夹爪里挪动。代价是空心的针、气球和一路气。</li>
+</ul>
+<ul class="en">
+<li><b>How it works:</b> two steps of conforming. The pins first slide onto the object, then a small balloon on every pin is inflated and swells sideways, filling the gaps between pins and object. It does not lock the pins; it adds a second conforming step.</li>
+<li><b>Reference:</b> Kemmotsu, Tadakuma, Abe, Watanabe and Tadokoro, <a href="https://doi.org/10.1109/LRA.2024.3455850">Balloon Pin-Array Gripper: Two-Step Shape Adaptation Mechanism for Stable Grasping Against Object Misalignment</a>, IEEE RA-L 2024.</li>
+<li><b>Original use:</b> stable grasping even when the object is misaligned. Only the abstract of this paper was read; the original has the exact structure.</li>
+<li><b>On V13:</b> possibly a fit for the thin, slippery tail: balloons would fill the gaps beside the tail fin so the fish cannot shift in the gripper. The price is hollow pins, balloons and one air line.</li>
+</ul>
+
+<h3><span class="zh">相关工作一览</span><span class="en">Related work at a glance</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">针怎么固定</span><span class="en">How the pins are held</span></th><th><span class="zh">文献</span><span class="en">Work</span></th><th><span class="zh">驱动</span><span class="en">Actuation</span></th><th><span class="zh">原来的应用</span><span class="en">Original use</span></th></tr>
+<tr><td><span class="zh">不锁，每根针一根弹簧</span><span class="en">No lock, a spring per pin</span></td><td><b>V13</b><span class="zh">（本页）</span><span class="en"> (this page)</span></td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">从桶里夹整条鱼，鱼比夹爪大，重量由托轨承担</span><span class="en">Whole fish from a bucket; the fish is larger than the gripper and rests on rails</span></td></tr>
+<tr><td><span class="zh">不锁，每根针一根弹簧</span><span class="en">No lock, a spring per pin</span></td><td>Lee et al., <a href="https://ieeexplore.ieee.org/abstract/document/11220224/">T-RO 2025</a></td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">通用抓取和使用工具；物体 10–47 mm，比夹爪小，最大 2.4 kg</span><span class="en">Universal gripping and tool use; objects of 10–47 mm, smaller than the gripper, up to 2.4 kg</span></td></tr>
+<tr><td><span class="zh">不锁，用针的侧面夹</span><span class="en">No lock, gripping with the sides of the pins</span></td><td>Scott, <a href="https://doi.org/10.1017/S0263574700009073">Robotica 1985</a> (Omnigripper)</td><td><span class="zh">无</span><span class="en">none</span></td><td><span class="zh">最早的针阵列通用夹爪</span><span class="en">The first pin-array universal gripper</span></td></tr>
+<tr><td><span class="zh">充气的硅胶把针箍住</span><span class="en">Inflated silicone clamps the pins</span></td><td>Huh et al., <a href="https://doi.org/10.1109/LRA.2026.3719197">RA-L 2026</a></td><td><span class="zh">气</span><span class="en">air</span></td><td><span class="zh">娇嫩的轻物体（草莓）</span><span class="en">Light, delicate objects (strawberries)</span></td></tr>
+<tr><td><span class="zh">锁板横向错开，摩擦卡死</span><span class="en">Lock plate shifted sideways, friction jam</span></td><td>Noh &amp; Dollar, <a href="https://www.eng.yale.edu/grablab/pubs/Noh_ICRA2020.pdf">ICRA 2020</a> (Pinbot)</td><td><span class="zh">小电机</span><span class="en">small motor</span></td><td><span class="zh">在崎岖地面行走的机器人</span><span class="en">A robot walking on rough terrain</span></td></tr>
+<tr><td><span class="zh">可动夹持板横向移动</span><span class="en">Movable holder shifted sideways</span></td><td>Kato et al., <a href="https://arxiv.org/abs/2601.08143">arXiv 2026</a></td><td><span class="zh">舵机</span><span class="en">servo</span></td><td><span class="zh">攀爬机器人抓岩面，并感知地形</span><span class="en">Climbing robots gripping rock and sensing its shape</span></td></tr>
+<tr><td><span class="zh">钢球楔块自锁</span><span class="en">Self-locking ball wedge</span></td><td>Cipolla (GE), <a href="https://patents.google.com/patent/US4572564">US 4,572,564</a>, 1986</td><td><span class="zh">气缸解锁</span><span class="en">cylinders to unlock</span></td><td><span class="zh">工业零件的抓取和夹持</span><span class="en">Gripping and fixturing industrial parts</span></td></tr>
+<tr><td><span class="zh">滚柱楔块自锁</span><span class="en">Self-locking rollers</span></td><td>Vranish (NASA), <a href="https://ntrs.nasa.gov/api/citations/20090043057/downloads/20090043057.pdf">US 7,513,546</a></td><td><span class="zh">撞块和永磁铁</span><span class="en">striker and magnets</span></td><td><span class="zh">保形夹持工件</span><span class="en">Conformal gripping of work pieces</span></td></tr>
+<tr><td><span class="zh">椭圆截面的针相对转动，互相卡住</span><span class="en">Elliptical pins rotate against each other and jam</span></td><td>Mo &amp; Zhang, <a href="https://doi.org/10.1177/1729881419834781">IJARS 2019</a></td><td><span class="zh">一个电机</span><span class="en">one motor</span></td><td><span class="zh">通用夹爪，抓各种形状的物体</span><span class="en">Universal gripper for objects of many shapes</span></td></tr>
+<tr><td><span class="zh">针上的气球充气，二次贴合</span><span class="en">Balloons on the pins inflate, second conforming step</span></td><td>Kemmotsu et al., <a href="https://doi.org/10.1109/LRA.2024.3455850">RA-L 2024</a></td><td><span class="zh">气</span><span class="en">air</span></td><td><span class="zh">物体放偏时也能稳定抓取</span><span class="en">Stable grasping of misaligned objects</span></td></tr>
+</table></div>
+<p class="muted zh">和这些工作相比，V13 的不同在于：鱼比夹爪大得多，又湿又软，所以重量交给托轨，针只负责围住和贴合。表里 Scott 1985、Mo 和 Zhang 2019、Kemmotsu 2024 三篇只读了摘要。</p>
+<p class="muted en">What sets V13 apart from these: the fish is much larger than the gripper, wet and soft, so the rails take the weight and the pins only fence and conform. For Scott 1985, Mo and Zhang 2019 and Kemmotsu 2024 only the abstracts were read.</p>
+</section>

@@ -1,0 +1,69 @@
+[side_w_firm02_top] scene side: ice settled, soft fish at rest after 2.5 s (last movement 0.05 mm per 0.25 s); target fish_side; direction top
+  side grasp at 195 mm from the snout, rail top 42 mm below the body mid-plane (rails plough through the loose ice under the fish)
+  EXPOSED before: 119 mm of the 129 mm body thickness at the grasp section is above the settled ice surface = 93 % (fish top -0.082, ice surface -0.201 m rel. rim)
+  reach check pre-grasp: ok at [ 0.51   0.118 -0.248]
+  reach check seat: ok at [ 0.51   0.118 -0.498]
+  reach check lift-along-axis: ok at [ 0.51   0.118 -0.278]
+  reach check lift-vertical: ok at [ 0.45   0.118 -0.13 ]
+  reach check swing-in: ok at [ 0.3    0.118 -0.13 ]
+1 pre-grasp (25 cm above seat): IK ok in 28 iters, target tcp [ 0.51   0.118 -0.248]
+  tcp error after move 1.0 mm
+  [1 pre-grasp (25 cm above seat)] joints deg [  24.3 -147.  -115.    -7.9   90.   108.6], min margin to limit 46.6 deg
+  [pre] contacts: {}
+2 descend to seat: straight line 251 mm in 50 waypoints
+  first tool-fish force 25 N at waypoint 42/50; tracking error in gripper frame [-1  0  6] mm; tilt 0.1 deg
+  [first-touch] contacts: {('finger_L', 'fish'): 2}
+      finger_L <-> fish at gripper-frame [ -79   58 -195] mm
+      finger_L <-> fish at gripper-frame [ -80   59 -195] mm
+  tcp error after move 7.0 mm, orientation error x/y/z 0.3/0.1/0.3 deg (0 waypoints without IK convergence)
+  [2 descend to seat] joints deg [  24.1 -181.9  -89.3    1.4   89.9  108.5], min margin to limit 66.2 deg
+  SEATING: tcp 2 mm short of the seat (stopped by: None); depth after each stroke [2]; max tool-ice force 0 N; chunks near the grasp axis now 12
+  [seated] contacts: {('finger_L', 'ice'): 2, ('fish', 'pins_L'): 29, ('fish', 'pins_R'): 62}
+  grasp point relative to the lip, in gripper frame (x=closing, y=slot length, z=up): [3 0 0] mm
+  [closed] contacts: {('finger_L', 'ice'): 4, ('finger_L', 'fish'): 11, ('fish', 'pins_L'): 89, ('finger_R', 'fish'): 5, ('fish', 'pins_R'): 119}
+      finger_L <-> fish at gripper-frame [ -55   54 -181] mm
+      finger_L <-> fish at gripper-frame [ -55   54 -180] mm
+      finger_L <-> fish at gripper-frame [ -55   54 -180] mm
+      finger_L <-> fish at gripper-frame [ -56   54 -170] mm
+      finger_L <-> fish at gripper-frame [ -56   59 -170] mm
+      finger_L <-> fish at gripper-frame [ -55  -54 -176] mm
+  tool-fish force after closing 129 N
+  gripper gap after closing 214 mm (stops on the neck ~202-208 expected)
+  packed-ice hold of this fish released (fish now free, pins still free)
+  after release: fish grasp point dropped -5 mm (0 = held by the gripper); gap now 214 mm
+  pin brake on: 132/144 pins pushed back (mean 21 mm, max 31 mm)
+4a lift 22 cm along the fish axis: straight line 221 mm in 44 waypoints
+  tcp error after move 7.3 mm, orientation error x/y/z 0.3/0.0/0.3 deg (0 waypoints without IK convergence)
+  [4a lift 22 cm along the fish axis] joints deg [  24.2 -150.4 -113.    -6.8   90.1  108.5], min margin to limit 48.6 deg
+  [lift-axis] contacts: {('finger_L', 'fish'): 9, ('fish', 'pins_L'): 102, ('finger_R', 'fish'): 2, ('fish', 'pins_R'): 104}
+      finger_L <-> fish at gripper-frame [ -50   59 -180] mm
+      finger_L <-> fish at gripper-frame [ -50   54 -170] mm
+      finger_L <-> fish at gripper-frame [ -51   58 -171] mm
+      finger_L <-> fish at gripper-frame [ -50  -54 -171] mm
+      finger_L <-> fish at gripper-frame [ -50  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -50  -54 -170] mm
+4b to x=0.45 z=0.50, fingers vertical (fish bottom clears the rim): IK ok in 8 iters, target tcp [ 0.45   0.118 -0.13 ]
+  tcp error after move 0.8 mm
+  [4b to x=0.45 z=0.50, fingers vertical (fish bottom clears the rim)] joints deg [  27.3 -126.6 -128.6  -15.1   90.1  111.6], min margin to limit 32.9 deg
+  [lifted] contacts: {('finger_L', 'fish'): 8, ('fish', 'pins_L'): 106, ('finger_R', 'fish'): 2, ('fish', 'pins_R'): 106}
+      finger_L <-> fish at gripper-frame [ -50   54 -170] mm
+      finger_L <-> fish at gripper-frame [ -51   58 -171] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+5 swing in over the rim toward the robot: straight line 151 mm in 30 waypoints
+  tcp error after move 5.2 mm, orientation error x/y/z 0.3/0.1/0.3 deg (0 waypoints without IK convergence)
+  [5 swing in over the rim toward the robot] joints deg [  40.5 -124.1 -151.5    5.2   90.1  124.8], min margin to limit 10.1 deg
+  [swung] contacts: {('finger_L', 'fish'): 8, ('fish', 'pins_L'): 106, ('finger_R', 'fish'): 2, ('fish', 'pins_R'): 109}
+      finger_L <-> fish at gripper-frame [ -50   54 -170] mm
+      finger_L <-> fish at gripper-frame [ -51   58 -171] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+      finger_L <-> fish at gripper-frame [ -49  -54 -170] mm
+fish pitch at grasp: 90 deg from horizontal; grasp point below rim by 146 mm
+  grasp point relative to the lip at the end: [ 8  2 16] mm (slip = how far it moved from the seated value); final gap 202 mm
+  soft fish: snout-to-tail chord 583 mm (rest 585) -> how much it bends in the grasp
+RESULT: fish rose 378 mm with the gripper (lip rose 368); fish lowest point 33 mm above the bucket rim; fish still held: True
+SUMMARY | pose side | direction top | exposed_mm 119 | exposed_pct 93 | strategy direct | short_mm 2 | stop None | strokes [2] | ice_max_N 0 | held True | rose_mm 378 | off_mm 18 | slip_mm 9 | low_above_rim_mm 33 | wall no | refrozen False | settle_s 2.5

@@ -1,0 +1,27 @@
+<section id="s-pins">
+<h2><span class="no">05</span><span class="zh">针是怎么动的</span><span class="en">How the pins move</span></h2>
+<p class="zh">每根针独立：碰到鱼的地方退回去，没碰到的地方保持伸出。72 根针合起来就贴成了鱼的形状。下面两张是把模块沿中间剖开的示意图（不是仿真结果），左边是没碰到鱼时，右边是被一个圆鼓鼓的鱼身顶进去之后。橙色的是弹簧。</p>
+<p class="en">Every pin is independent: it retreats where it meets the fish and stays out where it does not. Together the 72 pins take the shape of the fish. The two images show the module cut open on its centre plane (an illustration, not a simulation result): at rest on the left, and pressed in by a rounded fish body on the right. The springs are orange.</p>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="img/module_section_rest.jpg" alt="Module section, pins at rest" loading="lazy"></div><figcaption><span class="zh"><b>静止。</b>螺丝头被导向板挡住，针尖伸出 40 mm，弹簧只有约 0.15 N 的预压力。</span><span class="en"><b>At rest.</b> The screw heads sit against the guide plate, the tips stand 40 mm proud, and each spring carries only its preload of about 0.15 N.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/module_section_pushed.jpg" alt="Module section, pins pushed" loading="lazy"></div><figcaption><span class="zh"><b>被鱼顶进去。</b>中间的针退得多，两边的退得少，针尖连成鱼的轮廓。螺丝头在孔里向后滑，把弹簧压短，最多退 38 mm，这时每根约 0.7 N。</span><span class="en"><b>Pressed in by the fish.</b> The middle pins retreat more than the outer ones and the tips trace the outline of the fish. The screw heads slide back in their pockets and shorten the springs, by at most 38 mm, where each pushes with about 0.7 N.</span></figcaption></figure>
+</div>
+<h3><span class="zh">仿真里实际看到的</span><span class="en">What the simulation actually shows</span></h3>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" src="img/head_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>鱼头。</b>鱼头又宽又鼓，两侧 144 根针全部被顶回去，平均 25 mm。</span><span class="en"><b>Head.</b> The head is wide and bulging: all 144 pins are pushed back, 25 mm on average.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/tail_3_closed_pinsB.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>鱼尾。</b>尾鳍又薄又分叉，只有碰到鳍的 62 根针退回去，其余的从鳍的两边伸过去，把尾鳍围在中间。</span><span class="en"><b>Tail.</b> The fin is thin and forked: only the 62 pins that meet it retreat; the rest reach past it on both sides and fence it in.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="img/side_3_closed_pinsC.jpg" alt="" loading="lazy"></div><figcaption><span class="zh"><b>平躺的鱼身（从下往上看）。</b>132 根针贴在鱼的背和腹上，平均退回 21 mm。</span><span class="en"><b>Body lying flat (seen from below).</b> 132 pins lie against back and belly, retreating 21 mm on average.</span></figcaption></figure>
+</div>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" src="media/head_closeB.webp" alt="Head grasp, oblique close-up" loading="lazy"></div><figcaption><span class="zh">鱼头，斜侧面的近距离动图。</span><span class="en">Head, oblique close-up.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" src="media/tail_closeB.webp" alt="Tail grasp, oblique close-up" loading="lazy"></div><figcaption><span class="zh">鱼尾，斜侧面的近距离动图。</span><span class="en">Tail, oblique close-up.</span></figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th><span class="zh">姿态</span><span class="en">Pose</span></th><th class="n"><span class="zh">被顶回去的针</span><span class="en">Pins pushed back</span></th><th class="n"><span class="zh">平均退回</span><span class="en">Mean retreat</span></th><th class="n"><span class="zh">最大退回</span><span class="en">Max retreat</span></th><th class="n"><span class="zh">合拢后开口</span><span class="en">Gap after closing</span></th></tr>
+<tr><td><span class="zh">鱼头朝上</span><span class="en">Head up</span></td><td class="n">144 / 144</td><td class="n">25 mm</td><td class="n">34 mm</td><td class="n">200 mm</td></tr>
+<tr><td><span class="zh">鱼尾朝上</span><span class="en">Tail up</span></td><td class="n">62 / 144</td><td class="n">21 mm</td><td class="n">36 mm</td><td class="n">163 mm</td></tr>
+<tr><td><span class="zh">平躺</span><span class="en">Lying flat</span></td><td class="n">132 / 144</td><td class="n">21 mm</td><td class="n">31 mm</td><td class="n">214 mm</td></tr>
+</table></div>
+<p class="zh"><b>为什么弹簧一定要软：</b>针顶着鱼的力是从夹爪的夹紧力里分走的。按 0.015 N/mm 算，夹鱼头时每根针约 0.5 N，一根手指上 72 根合计约 38 N，不到夹爪每指 89 N 的一半，手指还能继续合拢，直到托轨靠上鱼头后面较细的地方。上一版的弹簧是 0.04 N/mm，72 根合起来就接近 89 N，手指合不拢。</p>
+<p class="en"><b>Why the springs must be soft:</b> the force with which the pins press on the fish is taken out of the gripper's closing force. At 0.015 N/mm each pin pushes with about 0.5 N on a head, about 38 N for the 72 pins of one finger. That is less than half of the 89 N per finger, so the fingers keep closing until the rails reach the thinner section behind the head. The previous version used 0.04 N/mm; the 72 pins then added up to nearly 89 N and the fingers could not close.</p>
+</section>

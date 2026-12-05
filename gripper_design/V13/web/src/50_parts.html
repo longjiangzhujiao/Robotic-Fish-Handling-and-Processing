@@ -1,0 +1,130 @@
+<section id="s-parts">
+<h2><span class="no">08</span><span class="zh">每个零件：是什么、怎么做</span><span class="en">Every part: what it is and how it is made</span></h2>
+<p class="zh">整套工具分三类：<span class="pill buy">外购</span> 直接买的标准件；<span class="pill print">打印</span> 用 PETG 3D 打印的零件（密度按 1.27 g/cm³ 算重量）；以及螺丝、气路这些辅料。金属只用在螺丝、弹簧和热熔螺母上，其余都是打印件。打印参数是建议的起点，还没有实际打过。</p>
+<p class="en">The tool has three kinds of parts: <span class="pill buy">bought</span> standard parts; <span class="pill print">printed</span> parts in PETG (masses use 1.27 g/cm³); and fasteners and pneumatics. Metal is used only for screws, springs and heat-set inserts; everything else is printed. Print settings are suggested starting points and have not been tried yet.</p>
+
+<div class="part" id="p-smc">
+  <figure><div class="plate"><img class="zoom" src="img/part_smc_body.jpg" alt="SMC gripper body" loading="lazy"></div></figure>
+  <div><h3><span class="zh">夹爪本体 SMC MHL2-20D2Z</span><span class="en">Gripper body, SMC MHL2-20D2Z</span></h3>
+  <div class="meta"><span class="pill buy"><span class="zh">外购</span><span class="en">bought</span></span> × 1 · 1520 g · <button class="jump" data-go="s-bomfull"><span class="zh">价格和链接 ↓</span><span class="en">price and link ↓</span></button></div>
+  <p class="zh">宽开口气动平行夹爪，缸径 20，双作用，长行程型。两根导杆带着左右两块安装板同步开合，总行程 100 mm。两个 M5 气口在同一个侧面。顶面有 4 个 M6 螺孔（120 × 52）用来装转接板，每块安装板上有 2 个 M6 孔（孔距 30）用来装手指。本项目按样本的 0.5 MPa 时每指 74 N，推算 0.6 MPa 时约 89 N。图里画的是简化外形。</p>
+  <p class="en">A wide-opening pneumatic parallel gripper, bore 20, double acting, long-stroke version. Two guide rods carry the left and right finger plates, which open and close together over 100 mm. Both M5 air ports are on one side face. Four M6 holes in the top face (120 × 52) take the adapter; each finger plate has two M6 holes (30 apart) for a finger. The project uses the catalogue figure of 74 N per finger at 0.5 MPa and scales it to about 89 N at 0.6 MPa. The image shows a simplified envelope.</p></div>
+</div>
+
+<div class="part" id="p-adapter">
+  <figure><div class="plate"><img class="zoom" src="img/part_adapter.jpg" alt="Adapter plate" loading="lazy"></div></figure>
+  <div><h3><span class="zh">转接板（FR5 法兰 → 夹爪）</span><span class="en">Adapter plate (FR5 flange → gripper)</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 1 · 216 g · adapter_FR5_to_MHL2-20.stl</div>
+  <p class="zh">140 × 65 × 15 的板，上面有 Ø31.5 的定心凸台。中间 4 个孔对应 FR5 法兰（4 × M6，Ø50 圆周，45°），螺丝从下面往上拧，头沉在沉孔里，所以<b>要先装法兰螺丝，再装夹爪</b>。外圈 4 个 M6 从上往下把板拧到夹爪顶面。旁边伸出的两个耳朵是卡 6 mm 气管的卡口，让气管贴着板往上走。</p>
+  <p class="zh"><b>怎么做：</b>平放打印，凸台朝上。这块板把整套工具和鱼的重量传给法兰，建议壁数和填充都取高（例如 5 层壁、50% 以上填充）；如果打印件刚度不够，这块板是最适合换成铝板的零件。</p>
+  <p class="en">A 140 × 65 × 15 plate with a Ø31.5 centring boss. The four inner holes match the FR5 flange (4 × M6 on Ø50 at 45°). Those screws go in from below with their heads in counterbores, so <b>fit the flange screws first, then the gripper</b>. Four outer M6 screws go down into the top of the gripper. The two ears are snap-in clips that hold the 6 mm tubes against the plate on their way up.</p>
+  <p class="en"><b>How it is made:</b> printed flat, boss up. This plate carries the whole tool and the fish, so use many walls and high infill (for example 5 walls, 50 % or more). If a printed plate is not stiff enough, this is the best part to replace with aluminium.</p></div>
+</div>
+
+<div class="part" id="p-finger">
+  <figure class="grid2" style="grid-template-columns:1fr 1fr;gap:8px"><div class="plate"><img class="zoom" src="img/part_finger.jpg" alt="Finger, inside" loading="lazy"></div><div class="plate"><img class="zoom" src="img/part_finger_back.jpg" alt="Finger, outside" loading="lazy"></div></figure>
+  <div><h3><span class="zh">手指（左右各一）</span><span class="en">Finger (one left, one right)</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · 255 g <span class="zh">每根</span><span class="en">each</span> · finger_left.stl / finger_right.stl</div>
+  <p class="zh">J 形的一整件，从上到下有四个部分：</p>
+  <ul class="zh">
+    <li><b>安装脚：</b>顶部一小段，用 2 颗 M6 拧在夹爪的安装板上，螺丝头沉在内侧的沉孔里。</li>
+    <li><b>竖杆：</b>72 宽、10 厚，比安装面向内偏 20。外侧两条 10 × 10 的加强筋从上通到下，抗夹紧力时的弯曲。</li>
+    <li><b>两个窗口：</b>52 × 74，贯穿竖杆，用来装模块。</li>
+    <li><b>托轨：</b>底部一条 120 长、10 厚的水平台阶，内缘上方有一道 25 高、向外张开 15 的导向壁，像半个漏斗，鱼头往下进时把它导到中间。两端各有一个向内 6 mm 的小角。</li>
+  </ul>
+  <p class="zh"><b>怎么做：</b>侧躺着平放打印，让层的方向顺着竖杆，这样夹紧时不容易沿层间裂开。所有内角做了 5 mm 圆角。先用 PETG，强度不够再换碳纤维尼龙。打印完在竖杆上每个窗口上下各压 2 个 M3 热熔螺母（每根手指 8 个）。开了两个窗口之后竖杆的强度还没有重新核算。</p>
+  <p class="en">One J-shaped piece with four regions from top to bottom:</p>
+  <ul class="en">
+    <li><b>Foot:</b> a short flange at the top, bolted to the gripper's finger plate with two M6 screws whose heads sit in pockets on the inner face.</li>
+    <li><b>Bar:</b> 72 wide and 10 thick, set 20 inboard of the mounting face. Two 10 × 10 ribs run down its outside against bending under the grip force.</li>
+    <li><b>Two bays:</b> 52 × 74 windows through the bar for the modules.</li>
+    <li><b>Rail:</b> a horizontal ledge at the bottom, 120 long and 10 thick. Along its inner edge stands a guide wall, 25 high and flared outward by 15, like half a funnel that centres the head as it comes down. Each end has a small horn turned 6 mm inward.</li>
+  </ul>
+  <p class="en"><b>How it is made:</b> printed lying on its side so the layers run along the bar and the grip force does not split it between layers. All inside corners have 5 mm fillets. PETG first; carbon-fibre nylon if it is not strong enough. After printing, press two M3 heat-set inserts above and two below each bay (eight per finger). The strength of the bar with two bays has not been re-checked.</p></div>
+</div>
+
+<div class="part" id="p-module">
+  <figure><div class="plate"><img class="zoom" src="img/module_exploded.jpg" alt="Spring-pin module exploded" loading="lazy"></div><figcaption><span class="zh">弹簧针模块从手指外侧拆开。从右到左：后盖、弹簧座、72 根弹簧（橙色）、72 颗螺丝、导向板、手指、针尖的胶帽。</span><span class="en">The spring-pin module taken apart on the outside of the finger. Right to left: rear cover, spring body, 72 springs (orange), 72 screws, guide plate, finger, tip caps.</span></figcaption></figure>
+  <div><h3><span class="zh">弹簧针模块（总览）</span><span class="en">Spring-pin module (overview)</span></h3>
+  <div class="meta">× 2 · 291 g <span class="zh">每个（铝螺丝；不锈钢螺丝 435 g）</span><span class="en">each (aluminium screws; 435 g with stainless)</span></div>
+  <p class="zh">装在每根手指的下窗口。由 3 个打印件（导向板、弹簧座、后盖）加 72 套"螺丝 + 弹簧 + 胶帽"组成。下面逐个说明。</p>
+  <p class="zh"><b>组装顺序：</b></p>
+  <ol class="steps zh">
+    <li>导向板正面朝下放平，把 72 颗 M3 × 50 螺丝从背面插进孔里，螺丝头留在背面。</li>
+    <li>把弹簧座对准套上去，每颗螺丝头落进一个 Ø5.9 的孔。</li>
+    <li>每个孔里放一根弹簧，压在螺丝头上。</li>
+    <li>盖上后盖，用 4 颗 M3 压紧。弹簧这时被预压到约 0.15 N。</li>
+    <li>翻过来，在每根针尖上套一个胶帽。</li>
+    <li>把整个模块从手指外侧塞进下窗口，导向板正面和手指内侧齐平，用 4 颗 M3 × 8 拧进手指上的热熔螺母。</li>
+  </ol>
+  <p class="en">It sits in the lower bay of each finger and consists of three printed parts (guide plate, spring body, rear cover) and 72 sets of screw, spring and cap. Each is described below.</p>
+  <p class="en"><b>Assembly order:</b></p>
+  <ol class="steps en">
+    <li>Lay the guide plate face down and drop the 72 M3 × 50 screws through it from behind, heads at the back.</li>
+    <li>Slide the spring body over them so each screw head sits in a Ø5.9 pocket.</li>
+    <li>Put one spring into each pocket, on the screw head.</li>
+    <li>Close with the rear cover and four M3 screws. This preloads the springs to about 0.15 N.</li>
+    <li>Turn it over and push a cap onto every pin tip.</li>
+    <li>Push the module into the lower bay from the outside of the finger, guide-plate face flush with the inner face of the bar, and fix it with four M3 × 8 screws into the inserts.</li>
+  </ol>
+  <p class="muted zh">还没定的细节：弹簧座怎样和导向板夹在一起，图上只画了后盖的 4 颗 M3，最简单的做法是让这 4 颗螺丝穿过后盖和弹簧座。</p>
+  <p class="muted en">Not yet detailed: how the spring body is clamped to the guide plate. The sheet only shows the four M3 screws of the rear cover; the simplest way is to let those four pass through cover and body.</p></div>
+</div>
+
+<div class="part" id="p-pin">
+  <figure><div class="plate"><img class="zoom" src="img/pin_unit.jpg" alt="One pin: spring, screw, cap" loading="lazy"></div><figcaption><span class="zh">一根针的三个零件：弹簧、螺丝、胶帽。</span><span class="en">The three parts of one pin: spring, screw, cap.</span></figcaption></figure>
+  <div><h3><span class="zh">针 = M3 × 50 螺丝 + 弹簧 + 胶帽</span><span class="en">A pin = M3 × 50 screw + spring + cap</span></h3>
+  <div class="meta"><span class="pill buy"><span class="zh">外购</span><span class="en">bought</span></span> × 144 <span class="zh">套</span><span class="en">sets</span> · <button class="jump" data-go="s-bomfull"><span class="zh">价格和链接 ↓</span><span class="en">price and link ↓</span></button></div>
+  <p class="zh"><b>螺丝：</b>M3 × 50 内六角圆柱头螺丝，头径 5.5。铝的每颗约 1.1 g，不锈钢约 3.1 g；144 颗差 288 g，所以优先用铝。螺纹不起作用，只是借用现成的、又直又光的杆。</p>
+  <p class="zh"><b>弹簧：</b>外径约 5、自由长度约 58 的压缩弹簧，刚度 <b>0.015 N/mm</b>。一定要软：上一版用 0.04 N/mm 时，72 根针合起来的力接近夹爪每指的 89 N，手指合不拢。<b>具体型号还没有从目录里选定。</b></p>
+  <p class="zh"><b>胶帽：</b>套在螺丝尖上的橡胶或硅胶帽，直径约 5，保护鱼皮，也增加一点摩擦。</p>
+  <p class="en"><b>Screw:</b> an M3 × 50 socket-head cap screw with a 5.5 head. Aluminium is about 1.1 g each, stainless about 3.1 g; over 144 screws that is 288 g, so aluminium is preferred. The thread does nothing; the screw is simply a cheap, straight, smooth rod with a head.</p>
+  <p class="en"><b>Spring:</b> a compression spring of about 5 outside diameter and about 58 free length with a rate of <b>0.015 N/mm</b>. It must be soft: with 0.04 N/mm in the previous version the 72 pins together pushed almost as hard as the gripper's 89 N per finger and the fingers could not close. <b>The exact catalogue spring has not been chosen yet.</b></p>
+  <p class="en"><b>Cap:</b> a rubber or silicone cap of about 5 diameter on the screw tip. It protects the skin and adds a little friction.</p></div>
+</div>
+
+<div class="part" id="p-guide">
+  <figure><div class="plate"><img class="zoom" src="img/part_guide_plate.jpg" alt="Guide plate" loading="lazy"></div></figure>
+  <div><h3><span class="zh">导向板</span><span class="en">Guide plate</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · module_springpins_spfront.stl</div>
+  <p class="zh">厚 10 的塞块，正好填满 52 × 74 的窗口，正面和手指内侧齐平；背面带一圈 3 mm 厚的法兰贴在手指外侧，四角 4 个 M3 孔。板上 72 个 Ø3.4 的通孔给螺丝杆导向。它同时挡住螺丝头，是针的前限位。</p>
+  <p class="zh"><b>怎么做：</b>正面朝下平放打印，孔的轴线竖直，这样孔最圆。打完用 3.4 mm 钻头把每个孔过一遍，保证螺丝能自由滑动。</p>
+  <p class="en">A 10 thick plug that fills the 52 × 74 bay with its face flush with the inner face of the bar. A 3 mm flange behind it lies on the outside of the bar with four M3 holes at the corners. Its 72 through holes of Ø3.4 guide the screw shanks. It also stops the screw heads, so it is the forward end stop of the pins.</p>
+  <p class="en"><b>How it is made:</b> printed face down with the hole axes vertical, which gives the roundest holes. Run a 3.4 mm drill through every hole afterwards so the screws slide freely.</p></div>
+</div>
+
+<div class="part" id="p-body">
+  <figure><div class="plate"><img class="zoom" src="img/part_spring_body.jpg" alt="Spring body" loading="lazy"></div></figure>
+  <div><h3><span class="zh">弹簧座</span><span class="en">Spring body</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 · module_springpins_spbody.stl</div>
+  <p class="zh">52 × 74 × 48 的块，上面 72 个 Ø5.9 的通孔，孔之间的壁只有约 1.1 mm，像蜂窝。每个孔是一根弹簧的腔，也是螺丝头后退的滑道。它挂在手指外侧，所以夹爪张开时总宽从 316 变成 348。</p>
+  <p class="zh"><b>怎么做：</b>孔的轴线竖直打印。<b>1.1 mm 的薄壁能不能打好是没验证的风险</b>，建议先单独打一小块试。现在是实心的，还可以再减重。</p>
+  <p class="en">A 52 × 74 × 48 block with 72 through pockets of Ø5.9 and walls of only about 1.1 mm between them, like a honeycomb. Each pocket holds one spring and lets the screw head slide back. The block hangs on the outside of the finger, which is why the open width grows from 316 to 348.</p>
+  <p class="en"><b>How it is made:</b> printed with the pocket axes vertical. <b>Whether 1.1 mm walls print well is an unverified risk</b>; print a small test block first. It is solid for now and could be lightened.</p></div>
+</div>
+
+<div class="part" id="p-cover">
+  <figure class="grid2" style="grid-template-columns:1fr 1fr;gap:8px"><div class="plate"><img class="zoom" src="img/part_rear_cover.jpg" alt="Rear cover" loading="lazy"></div><div class="plate"><img class="zoom" src="img/part_bay_cover.jpg" alt="Bay cover" loading="lazy"></div></figure>
+  <div><h3><span class="zh">后盖 和 窗口盖板</span><span class="en">Rear cover and bay cover</span></h3>
+  <div class="meta"><span class="pill print"><span class="zh">打印</span><span class="en">printed</span></span> × 2 + × 2 · module_springpins_spcover.stl · module_cover_cover.stl</div>
+  <p class="zh"><b>后盖（左图）：</b>52 × 74 × 2 的平板，4 颗 M3，把弹簧关在弹簧座里。</p>
+  <p class="zh"><b>窗口盖板（右图）：</b>不装模块的窗口用它封上（主配置的上窗）。一体的薄壁盒：3 mm 的面板和手指内侧齐平，2 mm 的壁，背后一圈框形法兰，4 颗 M3。每个 23 g。它让手指内侧保持平整，鱼不会卡进窗口。</p>
+  <p class="zh"><b>怎么做：</b>两个都是平放打印，没有难点。</p>
+  <p class="en"><b>Rear cover (left):</b> a flat 52 × 74 × 2 plate with four M3 screws that keeps the springs inside the spring body.</p>
+  <p class="en"><b>Bay cover (right):</b> closes a bay that carries no module (the upper bay in the main configuration). A one-piece thin-walled tray: a 3 mm skin flush with the inner face of the bar, 2 mm walls, and a frame-shaped flange behind with four M3 screws. 23 g each. It keeps the inner face of the finger smooth so that the fish does not catch in the window.</p>
+  <p class="en"><b>How it is made:</b> both print flat without difficulty.</p></div>
+</div>
+
+<h3 id="p-fast"><span class="zh">螺丝和气路</span><span class="en">Fasteners and pneumatics</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="zh">零件</span><span class="en">Part</span></th><th class="n"><span class="zh">数量</span><span class="en">Qty</span></th><th><span class="zh">用在哪里</span><span class="en">Where it goes</span></th></tr>
+<tr><td>M6 <span class="zh">内六角螺丝</span><span class="en">socket-head screw</span></td><td class="n">12</td><td><span class="zh">4 颗把转接板装到 FR5 法兰，4 颗把转接板装到夹爪顶面（螺孔深 12），4 颗把两根手指装到安装板上。</span><span class="en">4 hold the adapter on the FR5 flange, 4 hold the adapter on the gripper top (12 deep threads), 4 hold the two fingers on the finger plates.</span></td></tr>
+<tr><td>Ø6 <span class="zh">定位销</span><span class="en">dowel pin</span></td><td class="n">1</td><td><span class="zh">法兰和转接板之间定角度。</span><span class="en">Sets the angle between flange and adapter.</span></td></tr>
+<tr><td>M3 × 8 + <span class="zh">热熔螺母</span><span class="en">heat-set insert</span></td><td class="n">16</td><td><span class="zh">每个窗口 4 套，共 4 个窗口。后盖另需 8 颗 M3。</span><span class="en">4 per bay, 4 bays. The rear covers need 8 more M3 screws.</span></td></tr>
+<tr><td><span class="zh">两位五通电磁阀，24 V</span><span class="en">5/2 solenoid valve, 24 V</span></td><td class="n">1</td><td><span class="zh">控制夹爪开合，由 FR5 的 DO0 驱动。</span><span class="en">Opens and closes the gripper, driven by FR5 output DO0.</span></td></tr>
+<tr><td><span class="zh">过滤减压阀</span><span class="en">Filter-regulator</span></td><td class="n">1</td><td><span class="zh">把气压调到 0.6 MPa。</span><span class="en">Sets the pressure to 0.6 MPa.</span></td></tr>
+<tr><td>M5 <span class="zh">弯头快插接头</span><span class="en">elbow push-in fitting</span> + 6 mm <span class="zh">气管</span><span class="en">tube</span></td><td class="n">2</td><td><span class="zh">夹爪的 A、B 两个气口。</span><span class="en">Gripper ports A and B.</span></td></tr>
+<tr><td><span class="zh">空压机，≥ 0.7 MPa</span><span class="en">Compressor, ≥ 0.7 MPa</span></td><td class="n">1</td><td><span class="zh">气源。</span><span class="en">Air supply.</span></td></tr>
+<tr><td><span class="zh">2 mm 硅胶片</span><span class="en">2 mm silicone sheet</span></td><td class="n">—</td><td><span class="zh">贴在托轨和导向壁上当衬垫。仿真里假设有这层衬垫。</span><span class="en">Liner on the rails and guide walls. The simulation assumes this liner is there.</span></td></tr>
+</table></div>
+</section>
