@@ -4,7 +4,7 @@ A gripper for lifting whole catfish out of a bucket with a FAIRINO FR5 arm: a bo
 
 **Status: design and MuJoCo simulation only. Nothing has been built or tested on a real fish.**
 
-Project page (English / 中文): [`web/index.html`](web/index.html) — open it in a browser after cloning, or use the GitHub Pages link of this repository. 中文说明见 [`README_zh.md`](README_zh.md).
+**Project page (English / 中文): [longjiangzhujiao.github.io/Robotic-Fish-Handling-and-Processing](https://longjiangzhujiao.github.io/Robotic-Fish-Handling-and-Processing/)** — opens directly in the browser. 中文说明见 [`README_zh.md`](README_zh.md).
 
 ## Contents
 
